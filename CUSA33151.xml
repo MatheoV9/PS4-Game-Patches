@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA33151</ID>
+    </TitleID>
+    <Metadata Title="Assassin's Creed Mirage"
+              Name="60 FPS"
+              Author="MXV9"
+              Note="Forces the game to run at 60FPS.\nLeave patch disabled if 30FPS is desired."
+              PatchVer="1.0"
+              AppVer="01.11"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x051787d3" Value="31f69090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Assassin's Creed Mirage"
+              Name="Resolution Scale: 83%"
+              Author="MXV9"
+              Note="Fixes the render resolution to 83% of the output resolution (~1594x896 at 1080p).\nLeave patch disabled if dynamic resolution is desired."
+              PatchVer="1.0"
+              AppVer="01.11"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x04bc5661" Value="c5fa101d4b5f5900c5f828c3"/>
+            <Line Type="bytes" Address="0x0515b5b4" Value="c05b303f"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Assassin's Creed Mirage"
+              Name="Resolution Scale: 67%"
+              Author="MXV9"
+              Note="Fixes the render resolution to 67% of the output resolution (~1286x724 at 1080p).\nLeave patch disabled if dynamic resolution is desired."
+              PatchVer="1.0"
+              AppVer="01.11"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x04bc5661" Value="c5fa101d4b5f5900c5f828c3"/>
+            <Line Type="bytes" Address="0x0515b5b4" Value="39d6e53e"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Assassin's Creed Mirage"
+              Name="Resolution Scale: 50%"
+              Author="MXV9"
+              Note="Fixes the render resolution to 50% of the output resolution (~960x540 at 1080p).\nLeave patch disabled if dynamic resolution is desired."
+              PatchVer="1.0"
+              AppVer="01.11"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x04bc5661" Value="c5fa101d4b5f5900c5f828c3"/>
+            <Line Type="bytes" Address="0x0515b5b4" Value="0000803e"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Assassin's Creed Mirage"
+              Name="Skip Intro Screens"
+              Author="MXV9"
+              Note="Skips the startup logos and warning screens.\nLeave patch disabled if the intro screens are desired."
+              PatchVer="1.0"
+              AppVer="01.11"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0160e41c" Value="c3"/>
+        </PatchList>
+    </Metadata>
+</Patch>

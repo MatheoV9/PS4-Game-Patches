@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA18008</ID>
+    </TitleID>
+    <Metadata Title="Resident Evil Village"
+              Name="Resolution Scale: 83% (approximately 1594x896)"
+              Note="Lowers the internal render resolution to 83% of 1080p (approximately 1594x896) to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nMethod based on illusion's RE4 Remake patch."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.14"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x07ff0d9c" Value="c5fa590570e9ffff"/>
+            <Line Type="bytes" Address="0x07fef714" Value="e17a543f"/>
+            <Line Type="bytes" Address="0x0a5f1e40" Value="e17a543fe17a543fe17a543fe17a543f"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Resident Evil Village"
+              Name="Resolution Scale: 67% (approximately 1286x724)"
+              Note="Lowers the internal render resolution to 67% of 1080p (approximately 1286x724) to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nMethod based on illusion's RE4 Remake patch."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.14"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x07ff0d9c" Value="c5fa590570e9ffff"/>
+            <Line Type="bytes" Address="0x07fef714" Value="1f852b3f"/>
+            <Line Type="bytes" Address="0x0a5f1e40" Value="1f852b3f1f852b3f1f852b3f1f852b3f"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Resident Evil Village"
+              Name="Resolution Scale: 50% (approximately 960x540)"
+              Note="Lowers the internal render resolution to 50% of 1080p (approximately 960x540) to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nMethod based on illusion's RE4 Remake patch."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.14"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x07ff0d9c" Value="c5fa590570e9ffff"/>
+            <Line Type="bytes" Address="0x07fef714" Value="0000003f"/>
+            <Line Type="bytes" Address="0x0a5f1e40" Value="0000003f0000003f0000003f0000003f"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Resident Evil Village"
+              Name="Resolution Scale: 25% (approximately 480x270)"
+              Note="Lowers the internal render resolution to 25% of 1080p (approximately 480x270) to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nMethod based on illusion's RE4 Remake patch."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.14"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x07ff0d9c" Value="c5fa590570e9ffff"/>
+            <Line Type="bytes" Address="0x07fef714" Value="0000803e"/>
+            <Line Type="bytes" Address="0x0a5f1e40" Value="0000803e0000803e0000803e0000803e"/>
+        </PatchList>
+    </Metadata>
+</Patch>
