@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA32600</ID>
+    </TitleID>
+    <Metadata Title="Armored Core VI: Fires of Rubicon"
+              Name="Resolution Patch (720p)"
+              Note="Sets the frame buffer resolution to 720p (1280x720) on Base and Pro consoles to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.09"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x03c56728" Value="00050000"/>
+            <Line Type="bytes" Address="0x03c5672c" Value="d0020000"/>
+            <Line Type="bytes" Address="0x01ff79cf" Value="00050000"/>
+            <Line Type="bytes" Address="0x01ff79d9" Value="d0020000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Armored Core VI: Fires of Rubicon"
+              Name="60 FPS Unlock"
+              Note="Unlocks the framerate in Base PS4 mode by using the Pro console flip mode.\nRestart the game after enabling."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.09"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x020a7248" Value="b00190"/>
+        </PatchList>
+    </Metadata>
+</Patch>
