@@ -37,11 +37,26 @@ These patches lower the internal rendering resolution and may improve performanc
 
 The 60 FPS option removes the original frame rate limitation, but actual performance may vary depending on the console and in-game conditions. Resolution patches lower the internal rendering resolution and may improve performance, at the cost of image quality. Listed resolutions are approximate.
 
+## Armored Core VI: Fires of Rubicon
+
+- **Title ID:** CUSA32600
+- **Game update:** 1.09
+- **Patch file:** `CUSA32600.xml`
+
+### Available options
+
+| Option | Description |
+|---|---|
+| Resolution Patch: 720p | Sets the frame buffer resolution to 1280x720 on PS4 Base and PS4 Pro consoles. |
+| 60 FPS Unlock | Unlocks the frame rate in Base PS4 mode by using the Pro console flip mode. |
+
+The 720p resolution patch may improve performance, at the cost of image quality. Enable only one resolution patch at a time and restart the game after enabling it. The 60 FPS option unlocks the frame rate, but actual performance may vary depending on the console and in-game conditions. Restart the game after enabling it.
+
 ## Installation
 
 1. Copy the desired XML file into `data/GoldHEN/patches/xml`.
 2. Enable the desired patch options.
-3. Enable **only one** resolution scale option at a time.
+3. Enable **only one** resolution patch at a time.
 4. Restart the game after enabling or changing patches.
 
 **Author:** MXV9
