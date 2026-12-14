@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA02010</ID>
+    </TitleID>
+    <Metadata Title="Dying Light"
+              Name="60 FPS"
+              Note="Forces the game's frame interval to 60 FPS (vsync interval 1 instead of 2).\nLeave patch disabled if 30 FPS is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.47"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x0048160b" Value="01"/>
+            <Line Type="bytes" Address="0x0048166b" Value="90909090"/>
+            <Line Type="bytes" Address="0x004816ee" Value="01"/>
+            <Line Type="bytes" Address="0x004816f9" Value="909090"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Dying Light"
+              Name="Resolution: 720p"
+              Note="Lowers the render resolution from 1080p to 720p to improve performance.\nRestart the game after enabling.\nLeave patch disabled if 1080p is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.47"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x00481936" Value="00050000d0020000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Dying Light"
+              Name="Disable Chromatic Aberration"
+              Note="Removes the chromatic aberration (color fringing) post-processing effect.\nLeave patch disabled if the effect is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.47"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x00475b40" Value="ba00000000"/>
+        </PatchList>
+    </Metadata>
+</Patch>
