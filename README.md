@@ -68,6 +68,24 @@ The 720p resolution patch may improve performance, at the cost of image quality.
 
 The 60 FPS patch changes the frame interval; actual performance may vary depending on the console and in-game conditions. Leave it disabled if you prefer the original 30 FPS behavior. The 720p patch lowers rendering resolution and may improve performance at the cost of image quality; restart the game after enabling it. Leave it disabled to retain 1080p. The chromatic aberration patch removes the color-fringing effect; leave it disabled if you want to keep the original effect.
 
+## Elden Ring
+
+- **Title ID:** CUSA18723
+- **Game update:** 1.24
+- **Patch file:** `CUSA18723.xml`
+
+### Available options
+
+| Option | Description |
+|---|---|
+| 60 FPS Unlock | Removes the frame rate limit, allowing the game to run at up to 60 FPS. Actual performance may vary depending on the console and in-game conditions. |
+| 30 FPS Fix (Proper Frame Pacing) | Caps the frame rate at 30 FPS and forces a 30 Hz flip rate for proper frame pacing, at the cost of slightly increased input latency. |
+| Resolution: 720p | Fixes the render resolution to 1280x720 on Base/Slim PS4 and PS4 Pro. |
+| Resolution: 1080p | Fixes the render resolution to 1920x1080 on PS4 Pro. |
+| Skip Intro Logos | Skips the startup logos. |
+
+The 60 FPS and 30 FPS patches are mutually exclusive; do not enable them together. Enable only one resolution patch at a time and restart the game after enabling or changing resolution settings. Leave a patch disabled to retain the game's default behavior for that setting.
+
 ## Installation
 
 1. Copy the desired XML file into `data/GoldHEN/patches/xml`.
