@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA18723</ID>
+    </TitleID>
+    <Metadata Title="Elden Ring"
+              Name="60 FPS"
+              Note="Unlocks the framerate to 60FPS on Base/Slim PS4 and PS4 Pro.\nLeave patch disabled if 30FPS is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.24"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x01ef0163" Value="b805000000"/>
+            <Line Type="bytes" Address="0x01ef0168" Value="0f1f840000000000"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Elden Ring"
+              Name="30 FPS Fix (Proper Frame Pacing)"
+              Note="Caps the framerate to 30FPS with proper frame pacing (forces a 30Hz flip rate), at the cost of slightly increased input latency.\nDo NOT enable together with the 60 FPS patch.\nLeave patch disabled if the default framerate is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.24"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x01ef0163" Value="b801000000"/>
+            <Line Type="bytes" Address="0x01ef0168" Value="0f1f840000000000"/>
+            <Line Type="bytes" Address="0x02f69633" Value="9090"/>
+            <Line Type="bytes" Address="0x02f6963c" Value="31f6ffc6"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Elden Ring"
+              Name="Resolution: 720p (PS4 and PS4 Pro)"
+              Note="Fixes the render resolution to 720p (1280x720) on Base/Slim PS4 and PS4 Pro to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nLeave patch disabled if the default resolution is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.24"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes32" Address="0x03e57cbc" Value="0x00000500"/>
+            <Line Type="bytes32" Address="0x03e57cc0" Value="0x000002d0"/>
+            <Line Type="bytes32" Address="0x01e2d5ff" Value="0x00000500"/>
+            <Line Type="bytes32" Address="0x01e2d609" Value="0x000002d0"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Elden Ring"
+              Name="Resolution: 1080p (PS4 Pro)"
+              Note="Fixes the render resolution to 1080p (1920x1080) on PS4 Pro to improve performance.\nEnable only ONE resolution patch at a time and restart the game after enabling.\nLeave patch disabled if the default resolution is desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.24"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes32" Address="0x01e2d5ff" Value="0x00000780"/>
+            <Line Type="bytes32" Address="0x01e2d609" Value="0x00000438"/>
+        </PatchList>
+    </Metadata>
+    <Metadata Title="Elden Ring"
+              Name="Skip Intro Logos"
+              Note="Skips the startup logos.\nLeave patch disabled if the intro logos are desired."
+              Author="MXV9"
+              PatchVer="1.0"
+              AppVer="01.24"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="bytes" Address="0x01a66c23" Value="41c686c500000001"/>
+        </PatchList>
+    </Metadata>
+</Patch>
