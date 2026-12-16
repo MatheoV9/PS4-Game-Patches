@@ -105,3 +105,21 @@ This is an unofficial, non-commercial project and is not affiliated with or endo
 All trademarks and copyrights belong to their respective owners. Patches are provided "AS IS", without warranties, and used at your own risk.
 
 No original game files or copyrighted assets are distributed.
+
+
+## Website automation
+
+The GitHub Pages website is generated from the XML patch files in the repository root.
+
+### Add a new game
+
+1. Upload the new `CUSAxxxxx.xml` file to the repository root (the same folder as this README).
+2. Make sure the filename matches the `<TitleID><ID>` value inside the XML.
+3. Commit the file to the `main` branch.
+4. GitHub Actions validates the XML, reads the game title, AppVer and patch option names, then rebuilds `catalog.json`.
+5. The catalog builder looks up the cover using the public PlayStation Store title-container endpoint. If no image is available, it tries a fallback image for known games and otherwise uses a placeholder.
+6. The website updates after GitHub Pages publishes the generated catalog. The XML download button points to the XML file in this repository.
+
+You do not need to edit `index.html` or `catalog.json` when adding a game. Check the **Actions** tab if the new game does not appear. The workflow can also be started manually with **Update patch website catalog → Run workflow**.
+
+Cover images found by the builder are saved locally in `covers/`, so the website does not depend on the PlayStation Store image URL staying unchanged. Sony's Store endpoint is unofficial/undocumented and may change; if a cover cannot be found, add a direct image URL to `COVER_OVERRIDES` in `scripts/build_catalog.py` and rerun the workflow.
