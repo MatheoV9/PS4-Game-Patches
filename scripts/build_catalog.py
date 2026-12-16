@@ -145,8 +145,6 @@ def compact_tags(options):
         tags.append("Performance")
     if any("resolution" in name or "scale" in name or "720p" in name or "1080p" in name for name in names):
         tags.append("Resolution")
-    if any("intro" in name or "chromatic" in name for name in names):
-        tags.append("Utilities")
     return tags or ["PS4 Patch"]
 
 def main():
