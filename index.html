@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="MXV9 Patches — an independent catalog of resolution and performance patches for PlayStation 4.">
+  <title>MXV9 PATCHES — PS4 Patch Library</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b12;
+      --panel: #10131d;
+      --panel-2: #151926;
+      --line: rgba(255,255,255,.09);
+      --muted: #a1a6b5;
+      --white: #f7f8fc;
+      --pink: #ff82b9;
+      --cyan: #73e5df;
+      --orange: #ffb16d;
+      --green: #8be0b0;
+      --radius: 18px;
+      --shadow: 0 24px 70px rgba(0,0,0,.34);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(255,130,185,.10), transparent 32rem),
+        radial-gradient(ellipse at 8% 32%, rgba(115,229,223,.055), transparent 30rem),
+        var(--bg);
+      color: var(--white);
+      min-width: 320px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .topline {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 5px max(22px, calc((100vw - 1200px)/2));
+      background: #06070c;
+      border-bottom: 1px solid rgba(255,255,255,.055);
+      color: #9298a9;
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .topline strong { color: var(--cyan); font-weight: 700; }
+    .topline .right-note { color: #757b8b; }
+    .site-header {
+      width: min(1200px, calc(100% - 44px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: max-content; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 11px;
+      color: #0a0d15;
+      font-size: 19px; font-weight: 950; letter-spacing: -.1em;
+      background: linear-gradient(145deg, var(--pink), var(--orange) 54%, var(--cyan));
+      box-shadow: 0 0 26px rgba(255,130,185,.16);
+    }
+    .brand-name { font-size: 16px; font-weight: 900; letter-spacing: .095em; line-height: 1; }
+    .brand-sub { margin-top: 5px; font-size: 8px; color: #818797; letter-spacing: .2em; font-weight: 700; }
+    .nav { display: flex; align-items: center; gap: 30px; height: 76px; }
+    .nav a { height: 100%; display: flex; align-items: center; position: relative; color: #a7acba; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; transition: color .2s; }
+    .nav a:hover, .nav a.active { color: var(--white); }
+    .nav a.active::after { content:""; position:absolute; height:2px; left:0; right:0; bottom:0; background: linear-gradient(90deg,var(--pink),var(--cyan)); }
+    .header-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 38px; padding: 0 15px; border: 1px solid rgba(115,229,223,.45);
+      border-radius: 999px; color: var(--cyan); font-size: 10px; font-weight: 850;
+      letter-spacing: .09em; text-transform: uppercase; transition: .2s;
+    }
+    .header-cta:hover { background: var(--cyan); color: #081015; box-shadow: 0 0 26px rgba(115,229,223,.18); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: white; background: var(--panel); border-radius: 10px; width: 42px; height: 42px; font-size: 20px; }
+    main { width: min(1200px, calc(100% - 44px)); margin: 0 auto; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 410px; margin: 26px 0 42px;
+      border: 1px solid rgba(255,255,255,.1); border-radius: 24px;
+      background:
+        linear-gradient(105deg, rgba(11,13,22,.98) 0%, rgba(11,13,22,.91) 42%, rgba(11,13,22,.28) 100%),
+        radial-gradient(ellipse at 82% 36%, rgba(255,130,185,.62), transparent 24%),
+        linear-gradient(125deg, #1c1d36 8%, #5b345b 47%, #e68c8d 78%, #f7ae78 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content:""; position:absolute; z-index:-1; inset:0;
+      background: linear-gradient(180deg, transparent 45%, rgba(5,7,13,.5)),
+        repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,.022) 80px 81px);
+      opacity:.7;
+    }
+    .hero-art { position:absolute; z-index:-1; inset:0 0 0 43%; opacity:.9; overflow:hidden; }
+    .sun {
+      position:absolute; width:270px; height:270px; border-radius:50%; right:17%; top:38px;
+      background: linear-gradient(180deg, #ffd0a4 0%, #ff9db9 54%, #ed70b1 100%);
+      box-shadow: 0 0 100px rgba(255,133,184,.36);
+    }
+    .sun::after {
+      content:""; position:absolute; inset:55% -2px 0; background: repeating-linear-gradient(180deg, transparent 0 12px, rgba(57,33,69,.56) 13px 18px);
+    }
+    .skyline { position:absolute; bottom:0; right:0; width:100%; height:58%; opacity:.7; }
+    .skyline span { position:absolute; bottom:0; background:linear-gradient(180deg,#202139,#0a0d18); border-top:1px solid rgba(255,255,255,.14); }
+    .skyline span::after { content:""; position:absolute; inset:12px 9px; background:repeating-linear-gradient(90deg,rgba(115,229,223,.36) 0 2px,transparent 2px 14px),repeating-linear-gradient(180deg,transparent 0 12px,rgba(255,130,185,.23) 12px 14px); }
+    .skyline span:nth-child(1){left:3%;width:12%;height:39%}.skyline span:nth-child(2){left:17%;width:15%;height:64%}.skyline span:nth-child(3){left:35%;width:10%;height:47%}.skyline span:nth-child(4){left:48%;width:16%;height:77%}.skyline span:nth-child(5){left:68%;width:12%;height:53%}.skyline span:nth-child(6){left:83%;width:14%;height:68%}
+    .palm { position:absolute; right:5%; bottom:3%; width:195px; height:285px; opacity:.9; filter:drop-shadow(0 4px 16px rgba(0,0,0,.3)); }
+    .hero-content { position:relative; z-index:2; width:min(590px,65%); padding:54px 0 44px 54px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--cyan); font-size:9px; font-weight:850; letter-spacing:.22em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:22px; height:1px; background:var(--cyan); }
+    h1 { margin:22px 0 15px; max-width:600px; font-size:clamp(42px,6vw,72px); line-height:.93; letter-spacing:-.065em; font-weight:950; text-transform:uppercase; }
+    h1 span { display:block; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.78); }
+    h1 em { font-style:normal; color:var(--pink); }
+    .hero-copy { max-width:405px; margin:0; color:#b3b6c3; font-size:13px; line-height:1.75; }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:25px; }
+    .btn-primary,.btn-ghost { min-height:43px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:0 19px; border-radius:8px; font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; transition:.2s; }
+    .btn-primary { border:0; cursor:pointer; color:#11121a; background:linear-gradient(100deg,var(--pink),#ffad9d); box-shadow:0 9px 28px rgba(255,130,185,.2); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 13px 30px rgba(255,130,185,.3); }
+    .btn-ghost { border:1px solid rgba(255,255,255,.22); color:#e9eaf0; background:rgba(10,12,20,.38); }
+    .btn-ghost:hover { border-color:var(--cyan); color:var(--cyan); }
+    .hero-index { position:absolute; right:24px; top:22px; z-index:3; color:rgba(255,255,255,.65); font-size:9px; letter-spacing:.18em; writing-mode:vertical-rl; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:18px; margin:0 0 19px; }
+    .section-kicker { color:var(--pink); font-size:9px; font-weight:850; letter-spacing:.2em; text-transform:uppercase; margin-bottom:8px; }
+    h2 { margin:0; font-size:25px; font-weight:900; letter-spacing:-.045em; text-transform:uppercase; }
+    .section-note { color:#858b9b; font-size:11px; }
+    .feature-strip { display:grid; grid-template-columns:1.5fr .8fr .8fr; gap:13px; margin-bottom:48px; }
+    .feature {
+      min-height:125px; position:relative; overflow:hidden; padding:18px 20px;
+      border:1px solid var(--line); border-radius:15px; background:linear-gradient(120deg,#171a28,#10131d);
+    }
+    .feature:first-child { background:linear-gradient(115deg,rgba(255,130,185,.15),transparent 70%),#151725; }
+    .feature-label { color:#9298a7; font-size:8px; letter-spacing:.18em; font-weight:850; text-transform:uppercase; }
+    .feature-value { margin-top:13px; font-size:22px; letter-spacing:-.05em; font-weight:950; }
+    .feature:first-child .feature-value { color:var(--pink); }
+    .feature-sub { margin-top:4px; color:#989eae; font-size:10px; }
+    .feature-mark { position:absolute; right:15px; bottom:-16px; color:rgba(255,255,255,.045); font-size:95px; font-weight:950; line-height:1; letter-spacing:-.1em; }
+    .library { padding:29px; margin:0 0 45px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(180deg,rgba(18,21,32,.96),rgba(13,16,25,.96)); box-shadow:var(--shadow); }
+    .library-top { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:22px; }
+    .library-top h2 { font-size:26px; }
+    .count { color:var(--cyan); font-size:10px; font-weight:850; letter-spacing:.14em; white-space:nowrap; }
+    .tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:21px; flex-wrap:wrap; }
+    .filters { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+    .filter {
+      min-height:32px; padding:0 13px; border:1px solid rgba(255,255,255,.1); border-radius:999px;
+      background:#111520; color:#a5aaba; cursor:pointer; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; transition:.18s;
+    }
+    .filter:hover { border-color:rgba(255,130,185,.55); color:white; }
+    .filter[aria-pressed="true"] { border-color:transparent; background:linear-gradient(100deg,rgba(255,130,185,.2),rgba(115,229,223,.13)); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,130,185,.28); }
+    .search-wrap { position:relative; width:min(270px,100%); flex:0 1 270px; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:15px; height:15px; stroke:#81889a; }
+    .search { width:100%; height:37px; outline:none; border:1px solid rgba(255,255,255,.1); border-radius:9px; background:#0c1018; color:white; padding:0 12px 0 36px; font-size:11px; transition:.2s; }
+    .search::placeholder { color:#707789; }
+    .search:focus { border-color:rgba(115,229,223,.65); box-shadow:0 0 0 3px rgba(115,229,223,.08); }
+    .game-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .game-card { min-width:0; border:1px solid rgba(255,255,255,.085); border-radius:14px; overflow:hidden; background:#111520; transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .game-card:hover { transform:translateY(-4px); border-color:rgba(255,130,185,.38); box-shadow:0 15px 34px rgba(0,0,0,.23); }
+    .poster { height:143px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:14px 15px; isolation:isolate; }
+    .poster::before { content:""; position:absolute; inset:0; z-index:-2; background:var(--poster); }
+    .poster::after { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(90deg,rgba(3,5,10,.86) 0%,rgba(3,5,10,.42) 54%,rgba(3,5,10,.04) 100%),linear-gradient(180deg,rgba(3,5,10,.03),rgba(3,5,10,.22)); }
+    .poster-cover { position:absolute; z-index:-1; top:0; right:0; width:56%; height:100%; object-fit:contain; object-position:center; padding:5px 8px 5px 0; filter:drop-shadow(0 5px 13px rgba(0,0,0,.42)); }
+    .poster-tag,.poster-title,.poster-sub,.poster-symbol { position:relative; z-index:1; }
+    .poster .poster-title { max-width:58%; }
+    .poster .poster-tag { font-size:8px; font-weight:900; letter-spacing:.18em; color:rgba(255,255,255,.86); text-transform:uppercase; }
+    .poster .poster-title { max-width:86%; font-weight:950; font-size:26px; letter-spacing:-.06em; line-height:.95; text-transform:uppercase; text-shadow:0 3px 15px rgba(0,0,0,.32); }
+    .poster .poster-sub { margin-top:5px; color:rgba(255,255,255,.82); font-size:8px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .poster .poster-symbol { position:absolute; right:9px; top:18px; color:rgba(255,255,255,.15); font-size:83px; font-weight:950; letter-spacing:-.1em; line-height:1; transform:rotate(-9deg); }
+    .poster.elden { --poster:radial-gradient(circle at 73% 24%,#e6b67c 0 9%,transparent 10%),radial-gradient(ellipse at 70% 36%,#8e5d46,transparent 33%),linear-gradient(125deg,#181724,#55403d 54%,#d08d61); }
+    .poster.village { --poster:radial-gradient(circle at 70% 25%,#bad6ca 0 7%,transparent 8%),linear-gradient(130deg,#132d31,#3e6060 48%,#b6a58b); }
+    .poster.mirage { --poster:radial-gradient(circle at 72% 30%,#f7dcaf 0 10%,transparent 11%),linear-gradient(130deg,#182a36,#97714e 55%,#d3ad77); }
+    .poster.armored { --poster:radial-gradient(circle at 70% 30%,#ffb15e 0 8%,transparent 9%),linear-gradient(130deg,#141a23,#4c5962 52%,#c46c42); }
+    .poster.dying { --poster:radial-gradient(circle at 70% 27%,#ffba74 0 7%,transparent 8%),linear-gradient(130deg,#1a1c29,#7a463d 54%,#da8b55); }
+    .card-body { padding:14px 15px 15px; }
+    .game-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#858c9d; font-size:9px; }
+    .game-meta strong { color:#c2c6d0; font-weight:750; letter-spacing:.05em; }
+    .status { display:inline-flex; align-items:center; gap:5px; color:var(--green); font-size:8px; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .status::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--green); box-shadow:0 0 9px rgba(139,224,176,.55); }
+    .card-title { margin:10px 0 4px; font-size:15px; font-weight:900; letter-spacing:-.025em; }
+    .card-sub { color:#858c9b; font-size:9px; }
+    .tags { display:flex; gap:5px; flex-wrap:wrap; margin-top:12px; min-height:22px; }
+    .tag { padding:5px 7px; border-radius:5px; background:rgba(255,255,255,.055); color:#b6bbc8; font-size:8px; font-weight:800; letter-spacing:.04em; }
+    .card-actions { display:flex; gap:8px; margin-top:15px; }
+    .small-btn { min-height:34px; flex:1; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:7px; border:1px solid rgba(255,255,255,.11); background:transparent; color:#d1d4dd; cursor:pointer; font-size:8px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; transition:.2s; }
+    .small-btn:hover { color:var(--cyan); border-color:rgba(115,229,223,.5); }
+    .small-btn.download { color:#10151b; border-color:transparent; background:linear-gradient(100deg,var(--cyan),#9ce5d2); }
+    .small-btn.download:hover { filter:brightness(1.08); color:#081015; }
+    .download-toast { position:fixed; z-index:30; right:20px; bottom:20px; max-width:calc(100% - 40px); padding:12px 16px; border:1px solid rgba(115,229,223,.35); border-radius:10px; background:#111923; color:var(--cyan); box-shadow:0 14px 38px rgba(0,0,0,.38); font-size:11px; font-weight:800; letter-spacing:.04em; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .2s,transform .2s; }
+    .download-toast.show { opacity:1; transform:translateY(0); }
+    .empty { display:none; padding:45px 15px; text-align:center; color:#9299a9; font-size:12px; }
+    .empty strong { display:block; margin-bottom:7px; color:#fff; font-size:15px; }
+    .about-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:54px; }
+    .about-card { padding:24px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(130deg,rgba(115,229,223,.07),transparent 65%),#10131d; }
+    .about-card:nth-child(2) { background:linear-gradient(130deg,rgba(255,130,185,.08),transparent 65%),#10131d; }
+    .about-icon { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--cyan); background:rgba(115,229,223,.1); font-size:16px; }
+    .about-card:nth-child(2) .about-icon { color:var(--pink); background:rgba(255,130,185,.1); }
+    .about-card h3 { margin:14px 0 7px; font-size:14px; letter-spacing:-.02em; }
+    .about-card p { margin:0; color:#9299a9; font-size:11px; line-height:1.75; }
+    .site-footer { border-top:1px solid var(--line); padding:24px 0 30px; display:flex; align-items:center; justify-content:space-between; gap:18px; color:#72798a; font-size:9px; }
+    .footer-brand { color:#cbd0da; font-weight:900; letter-spacing:.15em; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a:hover { color:var(--cyan); }
+    .disclaimer { margin-top:10px; color:#606879; font-size:8px; line-height:1.6; }
+    dialog { width:min(520px,calc(100% - 28px)); max-height:min(80vh,720px); padding:0; border:1px solid rgba(255,255,255,.14); border-radius:18px; background:#111520; color:white; box-shadow:0 30px 100px rgba(0,0,0,.65); }
+    dialog::backdrop { background:rgba(3,5,10,.78); backdrop-filter:blur(7px); }
+    .modal-head { padding:21px 22px 17px; border-bottom:1px solid var(--line); display:flex; align-items:start; justify-content:space-between; gap:15px; }
+    .modal-eyebrow { color:var(--pink); font-size:8px; letter-spacing:.17em; font-weight:900; text-transform:uppercase; }
+    .modal-head h3 { margin:7px 0 0; font-size:21px; letter-spacing:-.04em; }
+    .modal-close { border:1px solid var(--line); border-radius:8px; width:32px; height:32px; color:#c4c8d3; background:#191e2a; cursor:pointer; font-size:18px; }
+    .modal-content { padding:19px 22px 22px; }
+    .modal-id { color:#8b92a3; font-size:10px; margin-bottom:16px; }
+    .option-list { display:grid; gap:8px; }
+    .option { padding:11px 12px; border:1px solid var(--line); border-radius:9px; background:rgba(255,255,255,.025); color:#d5d8e0; font-size:11px; }
+    .modal-actions { display:flex; gap:9px; margin-top:18px; }
+    .modal-actions a { flex:1; }
+    :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    @media (max-width:900px) {
+      .hero-content { width:72%; padding-left:34px; }
+      .hero-art { left:35%; }
+      .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .feature-strip { grid-template-columns:1fr 1fr; }
+      .feature:first-child { grid-column:1/-1; }
+    }
+    @media (max-width:650px) {
+      .topline { padding:6px 16px; font-size:8px; }
+      .topline .right-note { display:none; }
+      .site-header,main { width:calc(100% - 30px); }
+      .site-header { min-height:66px; }
+      .menu-toggle { display:block; }
+      .header-cta { display:none; }
+      .nav { display:none; position:absolute; z-index:10; top:94px; left:15px; right:15px; height:auto; padding:8px 14px; flex-direction:column; align-items:stretch; gap:0; background:#121621; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+      .nav.open { display:flex; }
+      .nav a { height:auto; padding:14px 3px; border-bottom:1px solid var(--line); }
+      .nav a:last-child { border:0; }
+      .nav a.active::after { display:none; }
+      .hero { min-height:450px; margin:18px 0 34px; }
+      .hero-content { width:100%; padding:38px 23px 30px; }
+      h1 { font-size:clamp(42px,12vw,60px); max-width:410px; }
+      .hero-copy { max-width:330px; font-size:12px; }
+      .hero-art { left:8%; top:120px; opacity:.52; }
+      .sun { width:210px; height:210px; right:15%; top:35px; }
+      .palm { width:130px; height:205px; right:-2%; }
+      .hero-index { right:12px; top:14px; }
+      .section-head { align-items:start; flex-direction:column; gap:7px; }
+      .feature-strip { gap:9px; margin-bottom:35px; }
+      .feature { min-height:108px; padding:15px; }
+      .feature-value { font-size:19px; }
+      .library { padding:18px 13px; border-radius:16px; }
+      .library-top { align-items:start; }
+      .library-top h2 { font-size:22px; }
+      .tools { align-items:stretch; }
+      .search-wrap { flex:1 1 100%; width:100%; order:-1; }
+      .filters { width:100%; }
+      .game-grid { gap:10px; }
+      .poster { height:116px; padding:11px; }
+      .poster .poster-title { font-size:21px; }
+      .poster .poster-symbol { font-size:67px; }
+      .card-body { padding:12px 11px; }
+      .card-title { font-size:13px; }
+      .card-sub { font-size:8px; }
+      .tag { font-size:7px; padding:4px 6px; }
+      .small-btn { font-size:7px; }
+      .about-row { grid-template-columns:1fr; margin-bottom:35px; }
+      .site-footer { flex-direction:column; align-items:start; }
+    }
+    @media (max-width:380px) {
+      .game-grid { grid-template-columns:1fr; }
+      .poster { height:145px; }
+      .hero-actions { align-items:stretch; flex-direction:column; max-width:220px; }
+      .hero-actions a { width:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <span>Independent PS4 patch project <strong>／ MXV9</strong></span>
+    <span class="right-note">Tested on PS4 Slim · Firmware 13.52</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="MXV9 Patches home">
+      <span class="brand-mark">M</span>
+      <span><span class="brand-name">MXV9 PATCHES</span><span class="brand-sub">PLAYSTATION 4 · PATCH LIBRARY</span></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#library">Library</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/MatheoV9/PS4-Game-Patches" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="header-cta" href="#library">Explore patches <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="skyline"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <svg class="palm" viewBox="0 0 200 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M112 285C110 223 116 163 108 93" stroke="#111522" stroke-width="10" stroke-linecap="round"/>
+          <path d="M110 100C76 75 39 71 13 82C43 87 66 100 88 116C53 108 25 117 4 139C43 127 70 131 101 143C67 143 43 160 29 187C62 164 87 162 110 164C90 181 82 203 83 228C101 195 119 178 128 156C138 188 158 205 183 217C162 184 153 156 142 136C169 146 189 160 198 180C190 144 174 119 143 105C170 100 189 88 199 69C168 86 140 90 110 100Z" fill="#101522"/>
+          <path d="M110 100C91 61 72 40 43 26C62 54 77 77 94 111M111 99C112 57 129 30 156 8C145 41 133 70 120 111M113 103C146 69 174 58 199 59C173 78 149 92 123 119" stroke="#101522" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="hero-index">PS4 PATCH DATABASE · 2026</div>
+      <div class="hero-content">
+        <div class="eyebrow">Performance / Resolution / Custom patches</div>
+        <h1 id="heroTitle">Your games.<span>Your rules.</span><em>MXV9.</em></h1>
+        <p class="hero-copy">An independent library of PlayStation 4 patches. Performance, resolution and visual-quality tweaks, organized in one place.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#library">Explore library <span aria-hidden="true">↘</span></a>
+          <a class="btn-ghost" href="https://github.com/MatheoV9/PS4-Game-Patches" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Resumen del catálogo">
+      <div class="section-head">
+        <div><div class="section-kicker">The collection</div><h2>Small library. Big changes.</h2></div>
+        <div class="section-note">Patches created and maintained by MXV9.</div>
+      </div>
+      <div class="feature-strip">
+        <div class="feature"><div class="feature-label">Patch library</div><div class="feature-value">05 GAMES</div><div class="feature-sub">A growing collection</div><div class="feature-mark">05</div></div>
+        <div class="feature"><div class="feature-label">Platform</div><div class="feature-value">PS4 / Pro</div><div class="feature-sub">Compatibility details for each patch</div><div class="feature-mark">PS</div></div>
+      </div>
+    </section>
+
+    <section class="library" id="library" aria-labelledby="libraryTitle">
+      <div class="library-top">
+        <div><div class="section-kicker">Browse the database</div><h2 id="libraryTitle">Patch library</h2></div>
+        <div class="count" id="resultCount" aria-live="polite">05 GAMES FOUND</div>
+      </div>
+      <div class="tools">
+        <label class="search-wrap">
+          <span hidden>Search games or Title IDs</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+          <input class="search" id="searchInput" type="search" placeholder="Search games or Title ID…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-search="elden ring shadow of the erdtree cusa18723 1.24" data-categories="performance resolution utility" data-game="elden">
+          <div class="poster elden"><img class="poster-cover" src="https://i5.walmartimages.com/asr/2943541b-6a17-4ec7-8c31-5edb27120291.db3621c14c1e4a550c9ce2d6db565678.jpeg?odnBg=FFFFFF&amp;odnHeight=2000&amp;odnWidth=2000" alt="Elden Ring PS4 cover art" loading="lazy" decoding="async"><div class="poster-tag">MXV9 / Featured patch</div><div><div class="poster-title">Elden Ring</div><div class="poster-sub">The Lands Between</div></div><div class="poster-symbol">ER</div></div>
+          <div class="card-body">
+            <div class="game-meta"><strong>CUSA18723 · v1.24</strong><span class="status">Available</span></div>
+            <div class="card-title">Elden Ring</div><div class="card-sub">FromSoftware · PS4</div>
+            <div class="tags"><span class="tag">60 FPS</span><span class="tag">720p / 1080p</span><span class="tag">30 FPS Fix</span></div>
+            <div class="card-actions"><button class="small-btn details-btn" data-open="elden">Details</button><button class="small-btn download" type="button" data-download="CUSA18723.xml">↓ XML</button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-search="resident evil village biohazard cusa18008 1.14" data-categories="resolution" data-game="village">
+          <div class="poster village"><img class="poster-cover" src="https://i5.walmartimages.com/seo/Resident-Evil-Village-PlayStation-4_f8ef9d0b-65b5-4b0e-b182-58b28661cca0.f40b3a114210a1717e172e35db5a58c9.jpeg?odnBg=FFFFFF&amp;odnHeight=768&amp;odnWidth=768" alt="Resident Evil Village PS4 cover art" loading="lazy" decoding="async"><div class="poster-tag">MXV9 / Resolution patch</div><div><div class="poster-title">Resident Evil Village</div><div class="poster-sub">A village of shadows</div></div><div class="poster-symbol">VIII</div></div>
+          <div class="card-body">
+            <div class="game-meta"><strong>CUSA18008 · v1.14</strong><span class="status">Available</span></div>
+            <div class="card-title">Resident Evil Village</div><div class="card-sub">Capcom · PS4</div>
+            <div class="tags"><span class="tag">83% Scale</span><span class="tag">67% Scale</span><span class="tag">50% / 25%</span></div>
+            <div class="card-actions"><button class="small-btn details-btn" data-open="village">Details</button><button class="small-btn download" type="button" data-download="CUSA18008.xml">↓ XML</button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-search="assassins creed mirage cusa33151 1.11" data-categories="performance resolution utility" data-game="mirage">
+          <div class="poster mirage"><img class="poster-cover" src="https://brunovideo.re/1761-large_default/assassin-s-creed-mirage-ps4.jpg" alt="Assassin’s Creed Mirage PS4 cover art" loading="lazy" decoding="async"><div class="poster-tag">MXV9 / Performance patch</div><div><div class="poster-title">Assassin's Creed Mirage</div><div class="poster-sub">Return to the roots</div></div><div class="poster-symbol">AC</div></div>
+          <div class="card-body">
+            <div class="game-meta"><strong>CUSA33151 · v1.11</strong><span class="status">Available</span></div>
+            <div class="card-title">Assassin's Creed Mirage</div><div class="card-sub">Ubisoft · PS4</div>
+            <div class="tags"><span class="tag">60 FPS</span><span class="tag">83% / 67% / 50%</span><span class="tag">Skip Intro</span></div>
+            <div class="card-actions"><button class="small-btn details-btn" data-open="mirage">Details</button><button class="small-btn download" type="button" data-download="CUSA33151.xml">↓ XML</button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-search="armored core vi fires of rubicon cusa32600 1.09" data-categories="performance resolution" data-game="armored">
+          <div class="poster armored"><img class="poster-cover" src="https://cdn.hmv.com/r/w-640/hmv/files/03/0397939f-4390-4f35-9344-e509ceb6739e.jpg" alt="Armored Core VI: Fires of Rubicon PS4 cover art" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://cdn11.bigcommerce.com/s-xs1cevxe43/images/stencil/1280x1280/products/2772/13501/armored-core-vi-fires-of-rubicon-ps4__55800.1701801351.png?c=2'" loading="lazy" decoding="async"><div class="poster-tag">MXV9 / Performance patch</div><div><div class="poster-title">Armored Core VI</div><div class="poster-sub">Fires of Rubicon</div></div><div class="poster-symbol">VI</div></div>
+          <div class="card-body">
+            <div class="game-meta"><strong>CUSA32600 · v1.09</strong><span class="status">Available</span></div>
+            <div class="card-title">Armored Core VI</div><div class="card-sub">FromSoftware · PS4</div>
+            <div class="tags"><span class="tag">60 FPS Unlock</span><span class="tag">720p</span></div>
+            <div class="card-actions"><button class="small-btn details-btn" data-open="armored">Details</button><button class="small-btn download" type="button" data-download="CUSA32600.xml">↓ XML</button></div>
+          </div>
+        </article>
+
+        <article class="game-card" data-search="dying light cusa02010 1.47" data-categories="performance resolution utility" data-game="dying">
+          <div class="poster dying"><img class="poster-cover" src="https://cdn.cimri.io/image/1200x1200/dying-light-ps4_42905017.jpg" alt="Dying Light PS4 cover art" loading="lazy" decoding="async"><div class="poster-tag">MXV9 / Performance patch</div><div><div class="poster-title">Dying Light</div><div class="poster-sub">Good night. Good luck.</div></div><div class="poster-symbol">DL</div></div>
+          <div class="card-body">
+            <div class="game-meta"><strong>CUSA02010 · v1.47</strong><span class="status">Available</span></div>
+            <div class="card-title">Dying Light</div><div class="card-sub">Techland · PS4</div>
+            <div class="tags"><span class="tag">60 FPS</span><span class="tag">720p</span><span class="tag">No CA</span></div>
+            <div class="card-actions"><button class="small-btn details-btn" data-open="dying">Details</button><button class="small-btn download" type="button" data-download="CUSA02010.xml">↓ XML</button></div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState"><strong>No games found</strong>Try another title, Title ID or filter.</div>
+    </section>
+
+    <section id="about" class="about-row" aria-label="About this project">
+      <article class="about-card"><div class="about-icon">⌁</div><h3>Built for the community</h3><p>An independent catalog to quickly find available patches, review their options and access the original XML files.</p></article>
+      <article class="about-card"><div class="about-icon">✳</div><h3>Clear. Tested. Documented.</h3><p>Published patches have been tested by the author on a PS4 Slim running firmware 13.52. Actual performance may vary by game and hardware.</p></article>
+    </section>
+
+    <footer class="site-footer">
+      <div><div class="footer-brand">MXV9 PATCHES</div><div class="disclaimer">Independent project. Not affiliated with or endorsed by Sony, Rockstar Games or any of the game publishers.</div></div>
+      <div class="footer-links"><a href="#home">Home ↑</a><a href="https://github.com/MatheoV9/PS4-Game-Patches" target="_blank" rel="noopener">GitHub ↗</a><a href="#library">Library</a></div>
+    </footer>
+  </main>
+
+  <dialog id="detailsDialog" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><div class="modal-eyebrow">Patch information</div><h3 id="modalTitle">Game title</h3></div><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button></div>
+    <div class="modal-content"><div class="modal-id" id="modalMeta"></div><div class="option-list" id="modalOptions"></div><div class="modal-actions"><button class="btn-primary" id="modalDownload" type="button">Download XML ↓</button><a class="btn-ghost" id="modalGithub" href="#" target="_blank" rel="noopener">View on GitHub ↗</a></div></div>
+  </dialog>
+
+  <div class="download-toast" id="downloadToast" role="status" aria-live="polite">XML downloaded</div>
+
+  <script>
+    const patches = {
+      elden: { title: "Elden Ring", meta: "CUSA18723 · AppVer 1.24 · PS4 / PS4 Pro", file: "CUSA18723.xml", options: ["60 FPS Unlock", "30 FPS Fix (Proper Frame Pacing)", "Resolution: 720p (PS4 / PS4 Pro)", "Resolution: 1080p (PS4 Pro)", "Skip Intro Logos"] },
+      village: { title: "Resident Evil Village", meta: "CUSA18008 · AppVer 1.14 · PS4", file: "CUSA18008.xml", options: ["Resolution Scale: 83% (approximately 1594×896)", "Resolution Scale: 67% (approximately 1286×724)", "Resolution Scale: 50% (approximately 960×540)", "Resolution Scale: 25% (approximately 480×270)"] },
+      mirage: { title: "Assassin's Creed Mirage", meta: "CUSA33151 · AppVer 1.11 · PS4", file: "CUSA33151.xml", options: ["60 FPS Unlock", "Resolution Scale: 83%", "Resolution Scale: 67%", "Resolution Scale: 50%", "Skip Intro Screens"] },
+      armored: { title: "Armored Core VI: Fires of Rubicon", meta: "CUSA32600 · AppVer 1.09 · PS4", file: "CUSA32600.xml", options: ["Resolution Patch: 720p", "60 FPS Unlock"] },
+      dying: { title: "Dying Light", meta: "CUSA02010 · AppVer 1.47 · PS4", file: "CUSA02010.xml", options: ["60 FPS", "Resolution: 720p", "Disable Chromatic Aberration"] }
+    };
+    const patchFiles = {
+      "CUSA18723.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Patch>\n    <TitleID>\n        <ID>CUSA18723</ID>\n    </TitleID>\n    <Metadata Title=\"Elden Ring\"\n              Name=\"60 FPS\"\n              Note=\"Unlocks the framerate to 60FPS on Base/Slim PS4 and PS4 Pro.\\nLeave patch disabled if 30FPS is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.24\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x01ef0163\" Value=\"b805000000\"/>\n            <Line Type=\"bytes\" Address=\"0x01ef0168\" Value=\"0f1f840000000000\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Elden Ring\"\n              Name=\"30 FPS Fix (Proper Frame Pacing)\"\n              Note=\"Caps the framerate to 30FPS with proper frame pacing (forces a 30Hz flip rate), at the cost of slightly increased input latency.\\nDo NOT enable together with the 60 FPS patch.\\nLeave patch disabled if the default framerate is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.24\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x01ef0163\" Value=\"b801000000\"/>\n            <Line Type=\"bytes\" Address=\"0x01ef0168\" Value=\"0f1f840000000000\"/>\n            <Line Type=\"bytes\" Address=\"0x02f69633\" Value=\"9090\"/>\n            <Line Type=\"bytes\" Address=\"0x02f6963c\" Value=\"31f6ffc6\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Elden Ring\"\n              Name=\"Resolution: 720p (PS4 and PS4 Pro)\"\n              Note=\"Fixes the render resolution to 720p (1280x720) on Base/Slim PS4 and PS4 Pro to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nLeave patch disabled if the default resolution is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.24\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes32\" Address=\"0x03e57cbc\" Value=\"0x00000500\"/>\n            <Line Type=\"bytes32\" Address=\"0x03e57cc0\" Value=\"0x000002d0\"/>\n            <Line Type=\"bytes32\" Address=\"0x01e2d5ff\" Value=\"0x00000500\"/>\n            <Line Type=\"bytes32\" Address=\"0x01e2d609\" Value=\"0x000002d0\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Elden Ring\"\n              Name=\"Resolution: 1080p (PS4 Pro)\"\n              Note=\"Fixes the render resolution to 1080p (1920x1080) on PS4 Pro to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nLeave patch disabled if the default resolution is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.24\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes32\" Address=\"0x01e2d5ff\" Value=\"0x00000780\"/>\n            <Line Type=\"bytes32\" Address=\"0x01e2d609\" Value=\"0x00000438\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Elden Ring\"\n              Name=\"Skip Intro Logos\"\n              Note=\"Skips the startup logos.\\nLeave patch disabled if the intro logos are desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.24\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x01a66c23\" Value=\"41c686c500000001\"/>\n        </PatchList>\n    </Metadata>\n</Patch>",
+      "CUSA18008.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Patch>\n    <TitleID>\n        <ID>CUSA18008</ID>\n    </TitleID>\n    <Metadata Title=\"Resident Evil Village\"\n              Name=\"Resolution Scale: 83% (approximately 1594x896)\"\n              Note=\"Lowers the internal render resolution to 83% of 1080p (approximately 1594x896) to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nMethod based on illusion's RE4 Remake patch.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.14\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x07ff0d9c\" Value=\"c5fa590570e9ffff\"/>\n            <Line Type=\"bytes\" Address=\"0x07fef714\" Value=\"e17a543f\"/>\n            <Line Type=\"bytes\" Address=\"0x0a5f1e40\" Value=\"e17a543fe17a543fe17a543fe17a543f\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Resident Evil Village\"\n              Name=\"Resolution Scale: 67% (approximately 1286x724)\"\n              Note=\"Lowers the internal render resolution to 67% of 1080p (approximately 1286x724) to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nMethod based on illusion's RE4 Remake patch.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.14\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x07ff0d9c\" Value=\"c5fa590570e9ffff\"/>\n            <Line Type=\"bytes\" Address=\"0x07fef714\" Value=\"1f852b3f\"/>\n            <Line Type=\"bytes\" Address=\"0x0a5f1e40\" Value=\"1f852b3f1f852b3f1f852b3f1f852b3f\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Resident Evil Village\"\n              Name=\"Resolution Scale: 50% (approximately 960x540)\"\n              Note=\"Lowers the internal render resolution to 50% of 1080p (approximately 960x540) to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nMethod based on illusion's RE4 Remake patch.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.14\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x07ff0d9c\" Value=\"c5fa590570e9ffff\"/>\n            <Line Type=\"bytes\" Address=\"0x07fef714\" Value=\"0000003f\"/>\n            <Line Type=\"bytes\" Address=\"0x0a5f1e40\" Value=\"0000003f0000003f0000003f0000003f\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Resident Evil Village\"\n              Name=\"Resolution Scale: 25% (approximately 480x270)\"\n              Note=\"Lowers the internal render resolution to 25% of 1080p (approximately 480x270) to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\\nMethod based on illusion's RE4 Remake patch.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.14\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x07ff0d9c\" Value=\"c5fa590570e9ffff\"/>\n            <Line Type=\"bytes\" Address=\"0x07fef714\" Value=\"0000803e\"/>\n            <Line Type=\"bytes\" Address=\"0x0a5f1e40\" Value=\"0000803e0000803e0000803e0000803e\"/>\n        </PatchList>\n    </Metadata>\n</Patch>",
+      "CUSA33151.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Patch>\n    <TitleID>\n        <ID>CUSA33151</ID>\n    </TitleID>\n    <Metadata Title=\"Assassin's Creed Mirage\"\n              Name=\"60 FPS\"\n              Author=\"MXV9\"\n              Note=\"Forces the game to run at 60FPS.\\nLeave patch disabled if 30FPS is desired.\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.11\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x051787d3\" Value=\"31f69090\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Assassin's Creed Mirage\"\n              Name=\"Resolution Scale: 83%\"\n              Author=\"MXV9\"\n              Note=\"Fixes the render resolution to 83% of the output resolution (~1594x896 at 1080p).\\nLeave patch disabled if dynamic resolution is desired.\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.11\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x04bc5661\" Value=\"c5fa101d4b5f5900c5f828c3\"/>\n            <Line Type=\"bytes\" Address=\"0x0515b5b4\" Value=\"c05b303f\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Assassin's Creed Mirage\"\n              Name=\"Resolution Scale: 67%\"\n              Author=\"MXV9\"\n              Note=\"Fixes the render resolution to 67% of the output resolution (~1286x724 at 1080p).\\nLeave patch disabled if dynamic resolution is desired.\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.11\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x04bc5661\" Value=\"c5fa101d4b5f5900c5f828c3\"/>\n            <Line Type=\"bytes\" Address=\"0x0515b5b4\" Value=\"39d6e53e\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Assassin's Creed Mirage\"\n              Name=\"Resolution Scale: 50%\"\n              Author=\"MXV9\"\n              Note=\"Fixes the render resolution to 50% of the output resolution (~960x540 at 1080p).\\nLeave patch disabled if dynamic resolution is desired.\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.11\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x04bc5661\" Value=\"c5fa101d4b5f5900c5f828c3\"/>\n            <Line Type=\"bytes\" Address=\"0x0515b5b4\" Value=\"0000803e\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Assassin's Creed Mirage\"\n              Name=\"Skip Intro Screens\"\n              Author=\"MXV9\"\n              Note=\"Skips the startup logos and warning screens.\\nLeave patch disabled if the intro screens are desired.\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.11\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x0160e41c\" Value=\"c3\"/>\n        </PatchList>\n    </Metadata>\n</Patch>",
+      "CUSA32600.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Patch>\n    <TitleID>\n        <ID>CUSA32600</ID>\n    </TitleID>\n    <Metadata Title=\"Armored Core VI: Fires of Rubicon\"\n              Name=\"Resolution Patch (720p)\"\n              Note=\"Sets the frame buffer resolution to 720p (1280x720) on Base and Pro consoles to improve performance.\\nEnable only ONE resolution patch at a time and restart the game after enabling.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.09\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x03c56728\" Value=\"00050000\"/>\n            <Line Type=\"bytes\" Address=\"0x03c5672c\" Value=\"d0020000\"/>\n            <Line Type=\"bytes\" Address=\"0x01ff79cf\" Value=\"00050000\"/>\n            <Line Type=\"bytes\" Address=\"0x01ff79d9\" Value=\"d0020000\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Armored Core VI: Fires of Rubicon\"\n              Name=\"60 FPS Unlock\"\n              Note=\"Unlocks the framerate in Base PS4 mode by using the Pro console flip mode.\\nRestart the game after enabling.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.09\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x020a7248\" Value=\"b00190\"/>\n        </PatchList>\n    </Metadata>\n</Patch>",
+      "CUSA02010.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Patch>\n    <TitleID>\n        <ID>CUSA02010</ID>\n    </TitleID>\n    <Metadata Title=\"Dying Light\"\n              Name=\"60 FPS\"\n              Note=\"Forces the game's frame interval to 60 FPS (vsync interval 1 instead of 2).\\nLeave patch disabled if 30 FPS is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.47\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x0048160b\" Value=\"01\"/>\n            <Line Type=\"bytes\" Address=\"0x0048166b\" Value=\"90909090\"/>\n            <Line Type=\"bytes\" Address=\"0x004816ee\" Value=\"01\"/>\n            <Line Type=\"bytes\" Address=\"0x004816f9\" Value=\"909090\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Dying Light\"\n              Name=\"Resolution: 720p\"\n              Note=\"Lowers the render resolution from 1080p to 720p to improve performance.\\nRestart the game after enabling.\\nLeave patch disabled if 1080p is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.47\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x00481936\" Value=\"00050000d0020000\"/>\n        </PatchList>\n    </Metadata>\n    <Metadata Title=\"Dying Light\"\n              Name=\"Disable Chromatic Aberration\"\n              Note=\"Removes the chromatic aberration (color fringing) post-processing effect.\\nLeave patch disabled if the effect is desired.\"\n              Author=\"MXV9\"\n              PatchVer=\"1.0\"\n              AppVer=\"01.47\"\n              AppElf=\"eboot.bin\">\n        <PatchList>\n            <Line Type=\"bytes\" Address=\"0x00475b40\" Value=\"ba00000000\"/>\n        </PatchList>\n    </Metadata>\n</Patch>"
+};
+    const githubBase = "https://github.com/MatheoV9/PS4-Game-Patches/blob/main/";
+    const cards = [...document.querySelectorAll(".game-card")];
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function updateLibrary() {
+      const query = searchInput.value.trim().toLocaleLowerCase("en");
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesText = card.dataset.search.toLocaleLowerCase("en").includes(query);
+        const show = matchesText;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      resultCount.textContent = `${String(visible).padStart(2,"0")} ${visible === 1 ? "GAME" : "GAMES"} FOUND`;
+      emptyState.style.display = visible ? "none" : "block";
+    }
+    searchInput.addEventListener("input", updateLibrary);
+
+    const dialog = document.getElementById("detailsDialog");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalOptions = document.getElementById("modalOptions");
+    const modalDownload = document.getElementById("modalDownload");
+    const modalGithub = document.getElementById("modalGithub");
+    const downloadToast = document.getElementById("downloadToast");
+    let toastTimer;
+    function downloadPatchFile(filename) {
+      const content = patchFiles[filename];
+      if (!content) {
+        downloadToast.textContent = "Download unavailable: XML file not found.";
+        downloadToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => downloadToast.classList.remove("show"), 2800);
+        return;
+      }
+      const blob = new Blob([content], { type: "application/xml;charset=utf-8" });
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = filename;
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+      downloadToast.textContent = `${filename} downloaded`;
+      downloadToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => downloadToast.classList.remove("show"), 2200);
+    }
+    document.querySelectorAll("[data-download]").forEach(button => {
+      button.addEventListener("click", () => downloadPatchFile(button.dataset.download));
+    });
+
+    document.querySelectorAll(".details-btn").forEach(button => button.addEventListener("click", () => {
+      const patch = patches[button.dataset.open];
+      if (!patch) return;
+      modalTitle.textContent = patch.title;
+      modalMeta.textContent = patch.meta;
+      modalOptions.replaceChildren(...patch.options.map(option => {
+        const item = document.createElement("div");
+        item.className = "option";
+        item.textContent = option;
+        return item;
+      }));
+      modalDownload.dataset.file = patch.file;
+      modalGithub.href = githubBase + patch.file;
+      dialog.showModal();
+    }));
+    modalDownload.addEventListener("click", () => downloadPatchFile(modalDownload.dataset.file));
+    document.getElementById("modalClose").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      menuToggle.textContent = "☰";
+    }));
+  </script>
+</body>
+</html>
