@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="PS4 cover not available">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b43"/><stop offset="1" stop-color="#11121c"/></linearGradient></defs>
+  <rect width="600" height="900" fill="url(#g)"/>
+  <rect width="600" height="126" fill="#0875b9"/>
+  <path d="M55 50h490" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+  <text x="300" y="82" fill="#fff" font-family="Arial,sans-serif" font-size="48" text-anchor="middle" letter-spacing="8">PS4</text>
+  <circle cx="300" cy="430" r="125" fill="none" stroke="#75e5df" stroke-opacity=".65" stroke-width="3"/>
+  <path d="M300 265v330M135 430h330" stroke="#ff82b9" stroke-opacity=".55" stroke-width="3"/>
+  <text x="300" y="690" fill="#f7f8fc" font-family="Arial,sans-serif" font-size="34" text-anchor="middle" letter-spacing="5">MXV9 PATCHES</text>
+  <text x="300" y="745" fill="#a1a6b5" font-family="Arial,sans-serif" font-size="20" text-anchor="middle">COVER NOT FOUND</text>
+</svg>
