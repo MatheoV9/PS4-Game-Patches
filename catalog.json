@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T18:18:41Z",
+  "games": [
+    {
+      "titleId": "CUSA32600",
+      "title": "Armored Core VI: Fires of Rubicon",
+      "appVersion": "1.09",
+      "file": "CUSA32600.xml",
+      "publisher": "FromSoftware",
+      "options": [
+        "Resolution Patch (720p)",
+        "60 FPS Unlock"
+      ],
+      "tags": [
+        "Performance",
+        "Resolution"
+      ],
+      "cover": "./covers/CUSA32600.jpg"
+    },
+    {
+      "titleId": "CUSA33151",
+      "title": "Assassin's Creed Mirage",
+      "appVersion": "1.11",
+      "file": "CUSA33151.xml",
+      "publisher": "Ubisoft",
+      "options": [
+        "60 FPS",
+        "Resolution Scale: 83%",
+        "Resolution Scale: 67%",
+        "Resolution Scale: 50%",
+        "Skip Intro Screens"
+      ],
+      "tags": [
+        "Performance",
+        "Resolution",
+        "Utilities"
+      ],
+      "cover": "./covers/CUSA33151.jpg"
+    },
+    {
+      "titleId": "CUSA02010",
+      "title": "Dying Light",
+      "appVersion": "1.47",
+      "file": "CUSA02010.xml",
+      "publisher": "Techland",
+      "options": [
+        "60 FPS",
+        "Resolution: 720p",
+        "Disable Chromatic Aberration"
+      ],
+      "tags": [
+        "Performance",
+        "Resolution",
+        "Utilities"
+      ],
+      "cover": null
+    },
+    {
+      "titleId": "CUSA18723",
+      "title": "Elden Ring",
+      "appVersion": "1.24",
+      "file": "CUSA18723.xml",
+      "publisher": "FromSoftware",
+      "options": [
+        "60 FPS",
+        "30 FPS Fix (Proper Frame Pacing)",
+        "Resolution: 720p (PS4 and PS4 Pro)",
+        "Resolution: 1080p (PS4 Pro)",
+        "Skip Intro Logos"
+      ],
+      "tags": [
+        "Performance",
+        "Resolution",
+        "Utilities"
+      ],
+      "cover": "./covers/CUSA18723.jpg"
+    },
+    {
+      "titleId": "CUSA18008",
+      "title": "Resident Evil Village",
+      "appVersion": "1.14",
+      "file": "CUSA18008.xml",
+      "publisher": "Capcom",
+      "options": [
+        "Resolution Scale: 83% (approximately 1594x896)",
+        "Resolution Scale: 67% (approximately 1286x724)",
+        "Resolution Scale: 50% (approximately 960x540)",
+        "Resolution Scale: 25% (approximately 480x270)"
+      ],
+      "tags": [
+        "Resolution"
+      ],
+      "cover": "./covers/CUSA18008.jpg"
+    }
+  ]
+}
