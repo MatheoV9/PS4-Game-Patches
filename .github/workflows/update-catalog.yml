@@ -38,6 +38,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add catalog.json covers/
             git commit -m "Update website catalog from patch XML files"
+            git pull --rebase origin main
             git push
           else
             echo "Catalog and covers are already up to date."
