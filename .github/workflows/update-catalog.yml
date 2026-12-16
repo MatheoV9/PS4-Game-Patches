@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install image processing dependency
+        run: python -m pip install Pillow
+
       - name: Build catalog and download covers
         run: python scripts/build_catalog.py
 
