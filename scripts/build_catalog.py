@@ -23,7 +23,7 @@ COVER_OVERRIDES = {
     "CUSA18008": "https://i5.walmartimages.com/seo/Resident-Evil-Village-PlayStation-4_f8ef9d0b-65b5-4b0e-b182-58b28661cca0.f40b3a114210a1717e172e35db5a58c9.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
     "CUSA33151": "https://brunovideo.re/1761-large_default/assassin-s-creed-mirage-ps4.jpg",
     "CUSA32600": "https://cdn.hmv.com/r/w-640/hmv/files/03/0397939f-4390-4f35-9344-e509ceb6739e.jpg",
-    "CUSA02010": "https://cdn.cimri.io/image/1200x1200/dying-light-ps4_42905017.jpg",
+    "CUSA02010": "https://media.gamestop.com/i/gamestop/10111372/Dying-Light---PlayStation-4?fmt=auto&h=768&w=768",
 }
 PUBLISHERS = {
     "Elden Ring": "FromSoftware",
