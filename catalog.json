@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T18:18:41Z",
+  "generatedAt": "2026-12-16T18:19:32Z",
   "games": [
     {
       "titleId": "CUSA32600",
@@ -54,7 +54,7 @@
         "Resolution",
         "Utilities"
       ],
-      "cover": null
+      "cover": "./covers/CUSA02010.jpg"
     },
     {
       "titleId": "CUSA18723",
