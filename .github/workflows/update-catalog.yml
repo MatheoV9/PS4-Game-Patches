@@ -1,0 +1,44 @@
+name: Update patch website catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CUSA*.xml"
+      - "scripts/build_catalog.py"
+      - ".github/workflows/update-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patch-catalog
+  cancel-in-progress: false
+
+jobs:
+  build-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build catalog and download covers
+        run: python scripts/build_catalog.py
+
+      - name: Commit generated catalog and covers
+        run: |
+          if [[ -n "$(git status --porcelain catalog.json covers/)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json covers/
+            git commit -m "Update website catalog from patch XML files"
+            git push
+          else
+            echo "Catalog and covers are already up to date."
+          fi
