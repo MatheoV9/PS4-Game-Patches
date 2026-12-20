@@ -2,6 +2,7 @@
 """Build the MXV9 PATCHES website catalog from root-level GoldHEN XML files."""
 from __future__ import annotations
 import json
+import os
 import re
 import time
 import urllib.request
@@ -116,6 +117,14 @@ def download_image(url: str, destination: Path) -> bool:
 def find_cover(title_id: str, title: str) -> str | None:
     destination = COVERS / f"{title_id}.jpg"
 
+    # Offline/local rebuilds: keep the cover already in the repo.
+    if os.environ.get("SKIP_COVER_REFRESH") == "1":
+        if destination.exists():
+            print("  cover: reused existing file (SKIP_COVER_REFRESH=1)")
+            return f"./covers/{title_id}.jpg"
+        print("  cover: placeholder (SKIP_COVER_REFRESH=1, no local file)")
+        return None
+
     # Always refresh curated covers so old, incorrectly detected files are replaced.
     override = COVER_OVERRIDES.get(title_id)
     if override and download_image(override, destination):
@@ -139,13 +148,61 @@ def find_cover(title_id: str, title: str) -> str | None:
     return None
 
 def compact_tags(options):
-    names = [item.lower() for item in options]
+    names = [item["name"].lower() for item in options]
     tags = []
     if any("fps" in name or "frame" in name for name in names):
         tags.append("Performance")
     if any("resolution" in name or "scale" in name or "720p" in name or "1080p" in name for name in names):
         tags.append("Resolution")
     return tags or ["PS4 Patch"]
+
+README_BEGIN = "<!-- BEGIN GENERATED PATCH LIST -->"
+README_END = "<!-- END GENERATED PATCH LIST -->"
+
+def render_readme_section(games) -> str:
+    lines = [README_BEGIN, "", "## Available patches", ""]
+    lines.append(f"{len(games)} game" + ("s" if len(games) != 1 else "") + " in the catalog. Browse them with cover art on the [website](https://matheov9.github.io/PS4-Game-Patches/).")
+    lines.append("")
+    lines.append("| Game | Title ID | Game update | Patch file |")
+    lines.append("|---|---|---|---|")
+    for game in games:
+        anchor = re.sub(r"[^a-z0-9 -]", "", game["title"].lower()).replace(" ", "-")
+        lines.append(f"| [{game['title']}](#{anchor}) | `{game['titleId']}` | {game['appVersion']} | [`{game['file']}`]({game['file']}) |")
+    lines.append("")
+    for game in games:
+        lines.append(f"### {game['title']}")
+        lines.append("")
+        lines.append(f"- **Title ID:** `{game['titleId']}`")
+        lines.append(f"- **Game update (AppVer):** {game['appVersion']}")
+        lines.append(f"- **Patch file:** [`{game['file']}`]({game['file']})")
+        lines.append(f"- **Publisher:** {game['publisher']}")
+        lines.append("")
+        lines.append("| Option | Notes |")
+        lines.append("|---|---|")
+        for option in game["options"]:
+            notes = "<br>".join(option["notes"]).replace("|", "\\|") or "—"
+            lines.append(f"| {option['name']} | {notes} |")
+        lines.append("")
+    lines.append(README_END)
+    return "\n".join(lines)
+
+def update_readme(games) -> None:
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        print("README.md not found, skipping.")
+        return
+    text = readme.read_text(encoding="utf-8")
+    if README_BEGIN not in text or README_END not in text:
+        print("README.md has no generated-section markers, skipping.")
+        return
+    start = text.index(README_BEGIN)
+    end = text.index(README_END) + len(README_END)
+    updated = text[:start] + render_readme_section(games) + text[end:]
+    if updated != text:
+        readme.write_text(updated, encoding="utf-8")
+        print("Updated README.md patch list.")
+    else:
+        print("README.md patch list already up to date.")
 
 def main():
     games = []
@@ -163,10 +220,15 @@ def main():
             title = (metadata[0].get("Title") or title_id).strip()
             app_version = (metadata[0].get("AppVer") or "Unknown").strip().lstrip("0") or "0"
             options = []
+            seen_options = set()
             for entry in metadata:
                 name = (entry.get("Name") or "Unnamed patch").strip()
-                if name not in options:
-                    options.append(name)
+                if name in seen_options:
+                    continue
+                seen_options.add(name)
+                note = (entry.get("Note") or "").strip()
+                lines = [line.strip() for line in re.split(r"\\n|\n", note) if line.strip()]
+                options.append({"name": name, "notes": lines})
             cover = find_cover(title_id, title)
             games.append({
                 "titleId": title_id,
@@ -174,6 +236,7 @@ def main():
                 "appVersion": app_version,
                 "file": path.name,
                 "publisher": PUBLISHERS.get(title, "PlayStation"),
+                "author": (metadata[0].get("Author") or "MXV9").strip(),
                 "options": options,
                 "tags": compact_tags(options),
                 "cover": cover,
@@ -182,9 +245,10 @@ def main():
         except Exception as exc:
             raise SystemExit(f"ERROR in {path.name}: {exc}")
     games.sort(key=lambda game: game["title"].casefold())
-    catalog = {"schemaVersion": 1, "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": games}
+    catalog = {"schemaVersion": 2, "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": games}
     (ROOT / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated catalog.json with {len(games)} games.")
+    update_readme(games)
 
 if __name__ == "__main__":
     main()

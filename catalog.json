@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-16T19:49:12Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T18:51:14Z",
   "games": [
     {
       "titleId": "CUSA32600",
@@ -8,9 +8,22 @@
       "appVersion": "1.09",
       "file": "CUSA32600.xml",
       "publisher": "FromSoftware",
+      "author": "MXV9",
       "options": [
-        "Resolution Patch (720p)",
-        "60 FPS Unlock"
+        {
+          "name": "Resolution Patch (720p)",
+          "notes": [
+            "Sets the frame buffer resolution to 720p (1280x720) on Base and Pro consoles to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling."
+          ]
+        },
+        {
+          "name": "60 FPS Unlock",
+          "notes": [
+            "Unlocks the framerate in Base PS4 mode by using the Pro console flip mode.",
+            "Restart the game after enabling."
+          ]
+        }
       ],
       "tags": [
         "Performance",
@@ -24,12 +37,43 @@
       "appVersion": "1.11",
       "file": "CUSA33151.xml",
       "publisher": "Ubisoft",
+      "author": "MXV9",
       "options": [
-        "60 FPS",
-        "Resolution Scale: 83%",
-        "Resolution Scale: 67%",
-        "Resolution Scale: 50%",
-        "Skip Intro Screens"
+        {
+          "name": "60 FPS",
+          "notes": [
+            "Forces the game to run at 60FPS.",
+            "Leave patch disabled if 30FPS is desired."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 83%",
+          "notes": [
+            "Fixes the render resolution to 83% of the output resolution (~1594x896 at 1080p).",
+            "Leave patch disabled if dynamic resolution is desired."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 67%",
+          "notes": [
+            "Fixes the render resolution to 67% of the output resolution (~1286x724 at 1080p).",
+            "Leave patch disabled if dynamic resolution is desired."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 50%",
+          "notes": [
+            "Fixes the render resolution to 50% of the output resolution (~960x540 at 1080p).",
+            "Leave patch disabled if dynamic resolution is desired."
+          ]
+        },
+        {
+          "name": "Skip Intro Screens",
+          "notes": [
+            "Skips the startup logos and warning screens.",
+            "Leave patch disabled if the intro screens are desired."
+          ]
+        }
       ],
       "tags": [
         "Performance",
@@ -43,10 +87,30 @@
       "appVersion": "1.47",
       "file": "CUSA02010.xml",
       "publisher": "Techland",
+      "author": "MXV9",
       "options": [
-        "60 FPS",
-        "Resolution: 720p",
-        "Disable Chromatic Aberration"
+        {
+          "name": "60 FPS",
+          "notes": [
+            "Forces the game's frame interval to 60 FPS (vsync interval 1 instead of 2).",
+            "Leave patch disabled if 30 FPS is desired."
+          ]
+        },
+        {
+          "name": "Resolution: 720p",
+          "notes": [
+            "Lowers the render resolution from 1080p to 720p to improve performance.",
+            "Restart the game after enabling.",
+            "Leave patch disabled if 1080p is desired."
+          ]
+        },
+        {
+          "name": "Disable Chromatic Aberration",
+          "notes": [
+            "Removes the chromatic aberration (color fringing) post-processing effect.",
+            "Leave patch disabled if the effect is desired."
+          ]
+        }
       ],
       "tags": [
         "Performance",
@@ -60,12 +124,46 @@
       "appVersion": "1.24",
       "file": "CUSA18723.xml",
       "publisher": "FromSoftware",
+      "author": "MXV9",
       "options": [
-        "60 FPS",
-        "30 FPS Fix (Proper Frame Pacing)",
-        "Resolution: 720p (PS4 and PS4 Pro)",
-        "Resolution: 1080p (PS4 Pro)",
-        "Skip Intro Logos"
+        {
+          "name": "60 FPS",
+          "notes": [
+            "Unlocks the framerate to 60FPS on Base/Slim PS4 and PS4 Pro.",
+            "Leave patch disabled if 30FPS is desired."
+          ]
+        },
+        {
+          "name": "30 FPS Fix (Proper Frame Pacing)",
+          "notes": [
+            "Caps the framerate to 30FPS with proper frame pacing (forces a 30Hz flip rate), at the cost of slightly increased input latency.",
+            "Do NOT enable together with the 60 FPS patch.",
+            "Leave patch disabled if the default framerate is desired."
+          ]
+        },
+        {
+          "name": "Resolution: 720p (PS4 and PS4 Pro)",
+          "notes": [
+            "Fixes the render resolution to 720p (1280x720) on Base/Slim PS4 and PS4 Pro to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Leave patch disabled if the default resolution is desired."
+          ]
+        },
+        {
+          "name": "Resolution: 1080p (PS4 Pro)",
+          "notes": [
+            "Fixes the render resolution to 1080p (1920x1080) on PS4 Pro to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Leave patch disabled if the default resolution is desired."
+          ]
+        },
+        {
+          "name": "Skip Intro Logos",
+          "notes": [
+            "Skips the startup logos.",
+            "Leave patch disabled if the intro logos are desired."
+          ]
+        }
       ],
       "tags": [
         "Performance",
@@ -79,11 +177,40 @@
       "appVersion": "1.14",
       "file": "CUSA18008.xml",
       "publisher": "Capcom",
+      "author": "MXV9",
       "options": [
-        "Resolution Scale: 83% (approximately 1594x896)",
-        "Resolution Scale: 67% (approximately 1286x724)",
-        "Resolution Scale: 50% (approximately 960x540)",
-        "Resolution Scale: 25% (approximately 480x270)"
+        {
+          "name": "Resolution Scale: 83% (approximately 1594x896)",
+          "notes": [
+            "Lowers the internal render resolution to 83% of 1080p (approximately 1594x896) to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Method based on illusion's RE4 Remake patch."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 67% (approximately 1286x724)",
+          "notes": [
+            "Lowers the internal render resolution to 67% of 1080p (approximately 1286x724) to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Method based on illusion's RE4 Remake patch."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 50% (approximately 960x540)",
+          "notes": [
+            "Lowers the internal render resolution to 50% of 1080p (approximately 960x540) to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Method based on illusion's RE4 Remake patch."
+          ]
+        },
+        {
+          "name": "Resolution Scale: 25% (approximately 480x270)",
+          "notes": [
+            "Lowers the internal render resolution to 25% of 1080p (approximately 480x270) to improve performance.",
+            "Enable only ONE resolution patch at a time and restart the game after enabling.",
+            "Method based on illusion's RE4 Remake patch."
+          ]
+        }
       ],
       "tags": [
         "Resolution"

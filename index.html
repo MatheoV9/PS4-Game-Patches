@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
-  <meta name="description" content="MXV9 Patches — an independent catalog of resolution and performance patches for PlayStation 4.">
+  <meta name="description" content="MXV9 Patches — an independent catalog of resolution and performance patches for PlayStation 4. Free GoldHEN XML patches: 60 FPS unlocks, resolution scaling and visual tweaks.">
   <title>MXV9 PATCHES — PS4 Patch Library</title>
+  <link rel="canonical" href="https://matheov9.github.io/PS4-Game-Patches/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff82b9'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%230a0d15'%3EM%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MXV9 Patches">
+  <meta property="og:title" content="MXV9 PATCHES — PS4 Patch Library">
+  <meta property="og:description" content="Independent catalog of GoldHEN patches for PlayStation 4: 60 FPS unlocks, resolution scaling and visual tweaks.">
+  <meta property="og:url" content="https://matheov9.github.io/PS4-Game-Patches/">
+  <meta name="twitter:card" content="summary">
   <style>
     :root {
       color-scheme: dark;
@@ -74,10 +82,6 @@
     }
     .brand-name { font-size: 16px; font-weight: 900; letter-spacing: .095em; line-height: 1; }
     .brand-sub { margin-top: 5px; font-size: 8px; color: #818797; letter-spacing: .2em; font-weight: 700; }
-    .nav { display: flex; align-items: center; gap: 30px; height: 76px; }
-    .nav a { height: 100%; display: flex; align-items: center; position: relative; color: #a7acba; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; transition: color .2s; }
-    .nav a:hover, .nav a.active { color: var(--white); }
-    .nav a.active::after { content:""; position:absolute; height:2px; left:0; right:0; bottom:0; background: linear-gradient(90deg,var(--pink),var(--cyan)); }
     .header-cta {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       min-height: 38px; padding: 0 15px; border: 1px solid rgba(115,229,223,.45);
@@ -85,7 +89,6 @@
       letter-spacing: .09em; text-transform: uppercase; transition: .2s;
     }
     .header-cta:hover { background: var(--cyan); color: #081015; box-shadow: 0 0 26px rgba(115,229,223,.18); }
-    .menu-toggle { display: none; border: 1px solid var(--line); color: white; background: var(--panel); border-radius: 10px; width: 42px; height: 42px; font-size: 20px; }
     main { width: min(1200px, calc(100% - 44px)); margin: 0 auto; }
     .hero {
       position: relative; isolation: isolate; overflow: hidden;
@@ -176,11 +179,12 @@
     .poster .poster-title { max-width:86%; font-weight:950; font-size:26px; letter-spacing:-.06em; line-height:.95; text-transform:uppercase; text-shadow:0 3px 15px rgba(0,0,0,.32); }
     .poster .poster-sub { margin-top:5px; color:rgba(255,255,255,.82); font-size:8px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
     .poster .poster-symbol { position:absolute; right:9px; top:18px; color:rgba(255,255,255,.15); font-size:83px; font-weight:950; letter-spacing:-.1em; line-height:1; transform:rotate(-9deg); }
-    .poster.elden { --poster:radial-gradient(circle at 73% 24%,#e6b67c 0 9%,transparent 10%),radial-gradient(ellipse at 70% 36%,#8e5d46,transparent 33%),linear-gradient(125deg,#181724,#55403d 54%,#d08d61); }
-    .poster.village { --poster:radial-gradient(circle at 70% 25%,#bad6ca 0 7%,transparent 8%),linear-gradient(130deg,#132d31,#3e6060 48%,#b6a58b); }
-    .poster.mirage { --poster:radial-gradient(circle at 72% 30%,#f7dcaf 0 10%,transparent 11%),linear-gradient(130deg,#182a36,#97714e 55%,#d3ad77); }
-    .poster.armored { --poster:radial-gradient(circle at 70% 30%,#ffb15e 0 8%,transparent 9%),linear-gradient(130deg,#141a23,#4c5962 52%,#c46c42); }
-    .poster.dying { --poster:radial-gradient(circle at 70% 27%,#ffba74 0 7%,transparent 8%),linear-gradient(130deg,#1a1c29,#7a463d 54%,#da8b55); }
+    .poster-generated {
+      --poster-h: 300;
+      --poster:
+        radial-gradient(circle at 72% 27%, hsl(var(--poster-h) 70% 78%) 0 8%, transparent 9%),
+        linear-gradient(130deg, #161a26 4%, hsl(var(--poster-h) 26% 34%) 52%, hsl(calc(var(--poster-h) + 26) 58% 64%) 100%);
+    }
     .card-body { padding:14px 15px 15px; }
     .game-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#858c9d; font-size:9px; }
     .game-meta strong { color:#c2c6d0; font-weight:750; letter-spacing:.05em; }
@@ -223,6 +227,55 @@
     .option { padding:11px 12px; border:1px solid var(--line); border-radius:9px; background:rgba(255,255,255,.025); color:#d5d8e0; font-size:11px; }
     .modal-actions { display:flex; gap:9px; margin-top:18px; }
     .modal-actions a { flex:1; }
+    .viewbar { display:flex; align-items:center; gap:7px; }
+    .select {
+      min-height:32px; padding:0 28px 0 11px; border:1px solid rgba(255,255,255,.1); border-radius:999px;
+      background:#111520 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23959bab' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center/9px;
+      color:#a5aaba; cursor:pointer; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; appearance:none;
+    }
+    .select:hover { border-color:rgba(255,130,185,.55); color:#fff; }
+    .view-toggle { display:flex; border:1px solid rgba(255,255,255,.1); border-radius:999px; overflow:hidden; background:#111520; }
+    .view-toggle button { width:34px; height:32px; display:grid; place-items:center; border:0; background:transparent; color:#848a9a; cursor:pointer; transition:.18s; }
+    .view-toggle button svg { width:14px; height:14px; fill:currentColor; }
+    .view-toggle button[aria-pressed="true"] { background:linear-gradient(100deg,rgba(255,130,185,.22),rgba(115,229,223,.14)); color:#fff; }
+    .game-grid.view-list { grid-template-columns:1fr; gap:10px; }
+    .game-grid.view-list .game-card { display:grid; grid-template-columns:200px minmax(0,1fr); }
+    .game-grid.view-list .poster { height:100%; min-height:118px; }
+    .game-grid.view-list .poster-tag,
+    .game-grid.view-list .poster-title,
+    .game-grid.view-list .poster-sub,
+    .game-grid.view-list .poster-symbol { display:none; }
+    .game-grid.view-list .poster-cover { inset:0; width:100%; padding:12px; }
+    .game-grid.view-list .poster::after { background:linear-gradient(90deg,rgba(3,5,10,.5),rgba(3,5,10,.12) 60%,rgba(3,5,10,.45)); }
+    .game-grid.view-list .card-actions { max-width:280px; }
+    .copy-path { margin-left:6px; vertical-align:middle; border:1px solid var(--line); border-radius:6px; background:#191e2a; color:#aab0bd; cursor:pointer; font-size:8px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; padding:3px 7px; }
+    .copy-path:hover { color:var(--cyan); border-color:rgba(115,229,223,.5); }
+    .kbd { display:inline-block; min-width:16px; padding:1px 5px; border:1px solid rgba(255,255,255,.16); border-bottom-width:2px; border-radius:5px; color:#9aa0b0; font-size:9px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .search-hint { position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+    [id] { scroll-margin-top:22px; }
+    .updated { color:#767d8e; font-size:9px; letter-spacing:.1em; text-transform:uppercase; }
+    .card-link { display:block; color:inherit; }
+    .skeleton { border:1px solid rgba(255,255,255,.07); border-radius:14px; overflow:hidden; background:#111520; }
+    .skeleton .sk-poster { height:143px; background:linear-gradient(100deg,#161a27 30%,#1d2230 50%,#161a27 70%); background-size:220% 100%; animation:shimmer 1.3s linear infinite; }
+    .skeleton .sk-line { height:9px; margin:14px 15px 0; border-radius:4px; background:#1a1e2b; }
+    .skeleton .sk-line.short { width:45%; }
+    .skeleton .sk-line:last-child { margin-bottom:18px; }
+    @keyframes shimmer { to { background-position:-220% 0; } }
+    .install { padding:26px 29px; margin:0 0 48px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(130deg,rgba(115,229,223,.06),transparent 60%),#10131d; }
+    .install ol { margin:16px 0 0; padding-left:0; list-style:none; counter-reset:step; display:grid; gap:11px; }
+    .install li { counter-increment:step; position:relative; padding-left:34px; color:#aeb3c1; font-size:12px; line-height:1.65; }
+    .install li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:0; width:23px; height:23px; display:grid; place-items:center; border-radius:7px; background:rgba(115,229,223,.12); color:var(--cyan); font-size:9px; font-weight:900; }
+    .install code { padding:2px 6px; border-radius:5px; background:rgba(255,255,255,.07); color:#e6e8ef; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; word-break:break-all; }
+    .install .warn { margin:18px 0 0; padding:12px 14px; border-left:2px solid var(--orange); border-radius:0 8px 8px 0; background:rgba(255,177,109,.07); color:#d8ccbe; font-size:11px; line-height:1.65; }
+    .copy-id { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:0 11px; border:1px solid var(--line); border-radius:7px; background:#191e2a; color:#c4c8d3; cursor:pointer; font-size:9px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; transition:.2s; }
+    .copy-id:hover { border-color:rgba(115,229,223,.5); color:var(--cyan); }
+    .modal-id { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .option { display:grid; gap:5px; }
+    .option-name { color:#fff; font-size:12px; font-weight:800; letter-spacing:-.01em; }
+    .option-note { margin:0; color:#9aa0b0; font-size:10.5px; line-height:1.6; }
+    .option-file { margin-top:16px; color:#7d8495; font-size:10px; }
+    .option-file code { padding:2px 6px; border-radius:5px; background:rgba(255,255,255,.06); color:#c9ccd6; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
     :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
     @media (max-width:900px) {
       .hero-content { width:72%; padding-left:34px; }
@@ -236,13 +289,10 @@
       .topline .right-note { display:none; }
       .site-header,main { width:calc(100% - 30px); }
       .site-header { min-height:66px; }
-      .menu-toggle { display:block; }
       .header-cta { display:none; }
-      .nav { display:none; position:absolute; z-index:10; top:94px; left:15px; right:15px; height:auto; padding:8px 14px; flex-direction:column; align-items:stretch; gap:0; background:#121621; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
-      .nav.open { display:flex; }
-      .nav a { height:auto; padding:14px 3px; border-bottom:1px solid var(--line); }
-      .nav a:last-child { border:0; }
-      .nav a.active::after { display:none; }
+      .brand { min-width:0; }
+      .brand-name { font-size:15px; }
+      .brand-sub { letter-spacing:.12em; }
       .hero { min-height:450px; margin:18px 0 34px; }
       .hero-content { width:100%; padding:38px 23px 30px; }
       h1 { font-size:clamp(42px,12vw,60px); max-width:410px; }
@@ -271,6 +321,11 @@
       .tag { font-size:7px; padding:4px 6px; }
       .small-btn { font-size:7px; }
       .about-row { grid-template-columns:1fr; margin-bottom:35px; }
+      .install { padding:19px 15px; margin-bottom:34px; }
+      .install li { font-size:11.5px; }
+      .viewbar { display:none; }
+      .game-grid.view-list .game-card { grid-template-columns:118px minmax(0,1fr); }
+      .search-hint { display:none; }
       .site-footer { flex-direction:column; align-items:start; }
     }
     @media (max-width:380px) {
@@ -319,13 +374,14 @@
       </div>
     </section>
 
-    <section aria-label="Resumen del catálogo">
+    <section aria-label="Catalog overview">
       <div class="section-head">
         <div><div class="section-kicker">The collection</div><h2>Small library. Big changes.</h2></div>
         <div class="section-note">Patches created and maintained by MXV9.</div>
       </div>
       <div class="feature-strip">
-        <div class="feature"><div class="feature-label">Patch library</div><div class="feature-value">05 GAMES</div><div class="feature-sub">A growing collection</div><div class="feature-mark">05</div></div>
+        <div class="feature"><div class="feature-label">Patch library</div><div class="feature-value" id="statGames">— GAMES</div><div class="feature-sub">A growing collection</div><div class="feature-mark" id="statGamesMark">—</div></div>
+        <div class="feature"><div class="feature-label">Patch options</div><div class="feature-value" id="statOptions">—</div><div class="feature-sub">Toggles across all games</div><div class="feature-mark">⌁</div></div>
         <div class="feature"><div class="feature-label">Platform</div><div class="feature-value">PS4 / Pro</div><div class="feature-sub">Compatibility details for each patch</div><div class="feature-mark">PS</div></div>
       </div>
     </section>
@@ -333,18 +389,45 @@
     <section class="library" id="library" aria-labelledby="libraryTitle">
       <div class="library-top">
         <div><div class="section-kicker">Browse the database</div><h2 id="libraryTitle">Patch library</h2></div>
-        <div class="count" id="resultCount" aria-live="polite">05 GAMES FOUND</div>
+        <div><div class="count" id="resultCount" aria-live="polite">LOADING…</div><div class="updated" id="updatedAt"></div></div>
       </div>
       <div class="tools">
+        <div class="filters" id="filters" role="group" aria-label="Filter patches by type"></div>
+        <div class="viewbar">
+          <label class="sr-only" for="sortSelect">Sort patches</label>
+          <select class="select" id="sortSelect">
+            <option value="title">Sort: A–Z</option>
+            <option value="options">Sort: most options</option>
+            <option value="titleId">Sort: Title ID</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="Layout">
+            <button type="button" id="viewGrid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
+            <button type="button" id="viewList" aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="3" rx="1.5"/><rect x="1" y="6.5" width="14" height="3" rx="1.5"/><rect x="1" y="11" width="14" height="3" rx="1.5"/></svg></button>
+          </div>
+        </div>
         <label class="search-wrap">
-          <span hidden>Search games or Title IDs</span>
+          <span class="sr-only">Search games or Title IDs</span>
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
           <input class="search" id="searchInput" type="search" placeholder="Search games or Title ID…" autocomplete="off">
+          <span class="search-hint kbd" aria-hidden="true">/</span>
         </label>
       </div>
 
       <div class="game-grid" id="gameGrid" aria-live="polite"></div>
       <div class="empty" id="emptyState"><strong>No games found</strong>Try another title, Title ID or filter.</div>
+      <noscript><p style="color:#9299a9;font-size:12px;padding:20px 0">JavaScript is disabled. Browse the patch files directly on <a style="color:#73e5df" href="https://github.com/MatheoV9/PS4-Game-Patches">GitHub</a>.</p></noscript>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="installTitle">
+      <div class="section-kicker">How to use</div>
+      <h2 id="installTitle">Installing a patch</h2>
+      <ol>
+        <li>Download the XML of the game you want from the library above.</li>
+        <li>Copy it to your PS4 (USB or FTP) into <code id="patchPath">/data/GoldHEN/patches/xml</code><button class="copy-path" id="copyPath" type="button">Copy</button></li>
+        <li>Open the game, press and hold the <strong>Touchpad</strong> to bring up the GoldHEN menu, then enable the options you want under <strong>Game Patches</strong>.</li>
+        <li>Restart the game so the changes take effect.</li>
+      </ol>
+      <p class="warn"><strong>Important:</strong> enable only one resolution patch at a time, and never enable 60 FPS and a 30 FPS fix together. Each patch targets a specific game update (AppVer) — check that your installed version matches before enabling it.</p>
     </section>
 
     <section id="about" class="about-row" aria-label="About this project">
@@ -353,43 +436,109 @@
     </section>
 
     <footer class="site-footer">
-      <div><div class="footer-brand">MXV9 PATCHES</div><div class="disclaimer">Independent project. Not affiliated with or endorsed by Sony, Rockstar Games or any of the game publishers.</div></div>
-      <div class="footer-links"><a href="#home">Home ↑</a><a href="https://github.com/MatheoV9/PS4-Game-Patches" target="_blank" rel="noopener">GitHub ↗</a><a href="#library">Library</a></div>
+      <div><div class="footer-brand">MXV9 PATCHES</div><div class="disclaimer">Independent, non-commercial project. Not affiliated with or endorsed by Sony Interactive Entertainment or any game developer or publisher. No original game files are distributed. Patches are provided &ldquo;as is&rdquo;, use at your own risk.</div></div>
+      <div class="footer-links"><a href="#home">Home ↑</a><a href="#library">Library</a><a href="#install">How to use</a><a href="https://github.com/MatheoV9/PS4-Game-Patches" target="_blank" rel="noopener">GitHub ↗</a></div>
     </footer>
   </main>
 
   <dialog id="detailsDialog" aria-labelledby="modalTitle">
     <div class="modal-head"><div><div class="modal-eyebrow">Patch information</div><h3 id="modalTitle">Game title</h3></div><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button></div>
-    <div class="modal-content"><div class="modal-id" id="modalMeta"></div><div class="option-list" id="modalOptions"></div><div class="modal-actions"><button class="btn-primary" id="modalDownload" type="button">Download XML ↓</button><a class="btn-ghost" id="modalGithub" href="#" target="_blank" rel="noopener">View on GitHub ↗</a></div></div>
+    <div class="modal-content"><div class="modal-id"><span id="modalMeta"></span><span style="display:flex;gap:7px"><button class="copy-id" id="modalCopy" type="button">Copy Title ID</button><button class="copy-id" id="modalShare" type="button">Copy link</button></span></div><div class="option-list" id="modalOptions"></div><div class="option-file" id="modalFile"></div><div class="modal-actions"><button class="btn-primary" id="modalDownload" type="button">Download XML ↓</button><a class="btn-ghost" id="modalGithub" href="#" target="_blank" rel="noopener">View on GitHub ↗</a></div></div>
   </dialog>
 
   <div class="download-toast" id="downloadToast" role="status" aria-live="polite">XML downloaded</div>
 
+  <script type="application/json" id="fallbackCatalog">{"schemaVersion":2,"generatedAt":"2026-12-20T18:37:04Z","games":[{"titleId":"CUSA32600","title":"Armored Core VI: Fires of Rubicon","appVersion":"1.09","file":"CUSA32600.xml","publisher":"FromSoftware","author":"MXV9","options":[{"name":"Resolution Patch (720p)","notes":["Sets the frame buffer resolution to 720p (1280x720) on Base and Pro consoles to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling."]},{"name":"60 FPS Unlock","notes":["Unlocks the framerate in Base PS4 mode by using the Pro console flip mode.","Restart the game after enabling."]}],"tags":["Performance","Resolution"],"cover":"./covers/CUSA32600.jpg"},{"titleId":"CUSA33151","title":"Assassin's Creed Mirage","appVersion":"1.11","file":"CUSA33151.xml","publisher":"Ubisoft","author":"MXV9","options":[{"name":"60 FPS","notes":["Forces the game to run at 60FPS.","Leave patch disabled if 30FPS is desired."]},{"name":"Resolution Scale: 83%","notes":["Fixes the render resolution to 83% of the output resolution (~1594x896 at 1080p).","Leave patch disabled if dynamic resolution is desired."]},{"name":"Resolution Scale: 67%","notes":["Fixes the render resolution to 67% of the output resolution (~1286x724 at 1080p).","Leave patch disabled if dynamic resolution is desired."]},{"name":"Resolution Scale: 50%","notes":["Fixes the render resolution to 50% of the output resolution (~960x540 at 1080p).","Leave patch disabled if dynamic resolution is desired."]},{"name":"Skip Intro Screens","notes":["Skips the startup logos and warning screens.","Leave patch disabled if the intro screens are desired."]}],"tags":["Performance","Resolution"],"cover":"./covers/CUSA33151.jpg"},{"titleId":"CUSA02010","title":"Dying Light","appVersion":"1.47","file":"CUSA02010.xml","publisher":"Techland","author":"MXV9","options":[{"name":"60 FPS","notes":["Forces the game's frame interval to 60 FPS (vsync interval 1 instead of 2).","Leave patch disabled if 30 FPS is desired."]},{"name":"Resolution: 720p","notes":["Lowers the render resolution from 1080p to 720p to improve performance.","Restart the game after enabling.","Leave patch disabled if 1080p is desired."]},{"name":"Disable Chromatic Aberration","notes":["Removes the chromatic aberration (color fringing) post-processing effect.","Leave patch disabled if the effect is desired."]}],"tags":["Performance","Resolution"],"cover":"./covers/CUSA02010.jpg"},{"titleId":"CUSA18723","title":"Elden Ring","appVersion":"1.24","file":"CUSA18723.xml","publisher":"FromSoftware","author":"MXV9","options":[{"name":"60 FPS","notes":["Unlocks the framerate to 60FPS on Base/Slim PS4 and PS4 Pro.","Leave patch disabled if 30FPS is desired."]},{"name":"30 FPS Fix (Proper Frame Pacing)","notes":["Caps the framerate to 30FPS with proper frame pacing (forces a 30Hz flip rate), at the cost of slightly increased input latency.","Do NOT enable together with the 60 FPS patch.","Leave patch disabled if the default framerate is desired."]},{"name":"Resolution: 720p (PS4 and PS4 Pro)","notes":["Fixes the render resolution to 720p (1280x720) on Base/Slim PS4 and PS4 Pro to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Leave patch disabled if the default resolution is desired."]},{"name":"Resolution: 1080p (PS4 Pro)","notes":["Fixes the render resolution to 1080p (1920x1080) on PS4 Pro to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Leave patch disabled if the default resolution is desired."]},{"name":"Skip Intro Logos","notes":["Skips the startup logos.","Leave patch disabled if the intro logos are desired."]}],"tags":["Performance","Resolution"],"cover":"./covers/CUSA18723.jpg"},{"titleId":"CUSA18008","title":"Resident Evil Village","appVersion":"1.14","file":"CUSA18008.xml","publisher":"Capcom","author":"MXV9","options":[{"name":"Resolution Scale: 83% (approximately 1594x896)","notes":["Lowers the internal render resolution to 83% of 1080p (approximately 1594x896) to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Method based on illusion's RE4 Remake patch."]},{"name":"Resolution Scale: 67% (approximately 1286x724)","notes":["Lowers the internal render resolution to 67% of 1080p (approximately 1286x724) to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Method based on illusion's RE4 Remake patch."]},{"name":"Resolution Scale: 50% (approximately 960x540)","notes":["Lowers the internal render resolution to 50% of 1080p (approximately 960x540) to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Method based on illusion's RE4 Remake patch."]},{"name":"Resolution Scale: 25% (approximately 480x270)","notes":["Lowers the internal render resolution to 25% of 1080p (approximately 480x270) to improve performance.","Enable only ONE resolution patch at a time and restart the game after enabling.","Method based on illusion's RE4 Remake patch."]}],"tags":["Resolution"],"cover":"./covers/CUSA18008.jpg"}]}</script>
   <script>
-    const githubBase = "https://github.com/MatheoV9/PS4-Game-Patches/blob/main/";
+    const repoBase = "https://github.com/MatheoV9/PS4-Game-Patches";
+    const githubBase = repoBase + "/blob/main/";
     const rawBase = "./";
+    const placeholderCover = "./assets/cover-placeholder.svg";
+
     const gameGrid = document.getElementById("gameGrid");
     const searchInput = document.getElementById("searchInput");
     const resultCount = document.getElementById("resultCount");
+    const updatedAt = document.getElementById("updatedAt");
     const emptyState = document.getElementById("emptyState");
+    const filtersBox = document.getElementById("filters");
+    const statGames = document.getElementById("statGames");
+    const statGamesMark = document.getElementById("statGamesMark");
+    const statOptions = document.getElementById("statOptions");
+    const sortSelect = document.getElementById("sortSelect");
+    const viewGridBtn = document.getElementById("viewGrid");
+    const viewListBtn = document.getElementById("viewList");
     const dialog = document.getElementById("detailsDialog");
     const modalTitle = document.getElementById("modalTitle");
     const modalMeta = document.getElementById("modalMeta");
+    const modalCopy = document.getElementById("modalCopy");
+    const modalShare = document.getElementById("modalShare");
     const modalOptions = document.getElementById("modalOptions");
+    const modalFile = document.getElementById("modalFile");
     const modalDownload = document.getElementById("modalDownload");
     const modalGithub = document.getElementById("modalGithub");
     const downloadToast = document.getElementById("downloadToast");
-    const placeholderCover = "./assets/cover-placeholder.svg";
+
     let games = [];
     let cards = [];
+    let activeFilter = "all";
+    let activeSort = "title";
+    let currentGame = null;
     let toastTimer;
-    let currentPatch = null;
+    let lastFocused = null;
+
+    const pad2 = value => String(value).padStart(2, "0");
+    const optionName = option => (typeof option === "string" ? option : option && option.name) || "Patch option";
+    const optionNotes = option => (option && Array.isArray(option.notes) ? option.notes : []);
 
     function showToast(message, duration = 2200) {
       downloadToast.textContent = message;
       downloadToast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => downloadToast.classList.remove("show"), duration);
+    }
+
+    function readSetting(key, fallback) {
+      try { return localStorage.getItem("mxv9." + key) || fallback; } catch (error) { return fallback; }
+    }
+
+    function writeSetting(key, value) {
+      try { localStorage.setItem("mxv9." + key, value); } catch (error) { /* private mode */ }
+    }
+
+    async function copyText(button, value, done) {
+      const original = button.dataset.label || button.textContent;
+      button.dataset.label = original;
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = done;
+      } catch (error) {
+        button.textContent = "Press Ctrl+C";
+        showToast(value, 4000);
+      }
+      setTimeout(() => { button.textContent = original; }, 1800);
+    }
+
+    function sortGames() {
+      const comparators = {
+        title: (a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+        titleId: (a, b) => a.titleId.localeCompare(b.titleId),
+        options: (a, b) => (b.options || []).length - (a.options || []).length || a.title.localeCompare(b.title)
+      };
+      games.sort(comparators[activeSort] || comparators.title);
+    }
+
+    function setView(mode) {
+      const isList = mode === "list";
+      gameGrid.classList.toggle("view-list", isList);
+      viewGridBtn.setAttribute("aria-pressed", String(!isList));
+      viewListBtn.setAttribute("aria-pressed", String(isList));
+      writeSetting("view", isList ? "list" : "grid");
+    }
+
+    function hueFor(titleId) {
+      let hash = 0;
+      for (const char of titleId) hash = (hash * 31 + char.charCodeAt(0)) % 360;
+      return hash;
     }
 
     async function downloadPatchFile(filename) {
@@ -414,19 +563,44 @@
         setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
         showToast(filename + " downloaded");
       } catch (error) {
-        showToast("Download failed. Please try again.", 2800);
+        showToast("Download failed — opening GitHub instead.", 2800);
+        window.open(githubBase + encodeURIComponent(filename), "_blank", "noopener");
       }
     }
 
+    function renderFilters() {
+      const tags = [...new Set(games.flatMap(game => game.tags || []))].sort();
+      filtersBox.replaceChildren();
+      [["all", "All patches"], ...tags.map(tag => [tag, tag])].forEach(([value, label]) => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.filter = value;
+        button.setAttribute("aria-pressed", String(value === activeFilter));
+        button.addEventListener("click", () => {
+          activeFilter = value;
+          [...filtersBox.children].forEach(node => node.setAttribute("aria-pressed", String(node.dataset.filter === value)));
+          updateLibrary();
+        });
+        filtersBox.append(button);
+      });
+    }
+
     function renderGames() {
+      sortGames();
       gameGrid.replaceChildren();
       games.forEach(game => {
+        const options = game.options || [];
         const card = document.createElement("article");
         card.className = "game-card";
-        card.dataset.search = [game.title, game.titleId, game.appVersion, ...(game.options || [])].join(" ").toLowerCase();
-        card.dataset.game = game.titleId;
+        card.id = "game-" + game.titleId;
+        card.dataset.search = [game.title, game.titleId, game.appVersion, game.publisher, ...(game.tags || []), ...options.map(optionName)].join(" ").toLowerCase();
+        card.dataset.tags = (game.tags || []).join("|");
+
         const poster = document.createElement("div");
         poster.className = "poster poster-generated";
+        poster.style.setProperty("--poster-h", hueFor(game.titleId));
         const cover = document.createElement("img");
         cover.className = "poster-cover";
         cover.src = game.cover || placeholderCover;
@@ -458,17 +632,17 @@
         strong.textContent = game.titleId + " · v" + game.appVersion;
         const status = document.createElement("span");
         status.className = "status";
-        status.textContent = "Available";
+        status.textContent = pad2(options.length) + " options";
         meta.append(strong, status);
-        const title = document.createElement("div");
+        const title = document.createElement("h3");
         title.className = "card-title";
         title.textContent = game.title;
         const sub = document.createElement("div");
         sub.className = "card-sub";
-        sub.textContent = (game.publisher || "PlayStation 4") + " · PS4";
+        sub.textContent = (game.publisher || "PlayStation 4") + " · PS4 / PS4 Pro";
         const tags = document.createElement("div");
         tags.className = "tags";
-        (game.tags || game.options.slice(0, 3)).slice(0, 3).forEach(value => {
+        (game.tags && game.tags.length ? game.tags : options.map(optionName)).slice(0, 3).forEach(value => {
           const tag = document.createElement("span");
           tag.className = "tag";
           tag.textContent = value;
@@ -480,11 +654,13 @@
         details.className = "small-btn details-btn";
         details.type = "button";
         details.textContent = "Details";
-        details.addEventListener("click", () => openDetails(game));
+        details.setAttribute("aria-label", "Patch details for " + game.title);
+        details.addEventListener("click", () => openDetails(game, true));
         const download = document.createElement("button");
         download.className = "small-btn download";
         download.type = "button";
         download.textContent = "↓ XML";
+        download.setAttribute("aria-label", "Download the XML patch for " + game.title);
         download.addEventListener("click", () => downloadPatchFile(game.file));
         actions.append(details, download);
         body.append(meta, title, sub, tags, actions);
@@ -492,52 +668,146 @@
         gameGrid.append(card);
       });
       cards = [...gameGrid.querySelectorAll(".game-card")];
+
+      const totalOptions = games.reduce((sum, game) => sum + (game.options || []).length, 0);
+      statGames.textContent = pad2(games.length) + (games.length === 1 ? " GAME" : " GAMES");
+      statGamesMark.textContent = pad2(games.length);
+      statOptions.textContent = pad2(totalOptions);
+      renderFilters();
       updateLibrary();
+      openFromHash();
     }
 
     function updateLibrary() {
       const query = searchInput.value.trim().toLocaleLowerCase("en");
       let visible = 0;
       cards.forEach(card => {
-        const show = card.dataset.search.includes(query);
+        const matchesQuery = card.dataset.search.includes(query);
+        const matchesFilter = activeFilter === "all" || card.dataset.tags.split("|").includes(activeFilter);
+        const show = matchesQuery && matchesFilter;
         card.hidden = !show;
         if (show) visible++;
       });
-      resultCount.textContent = String(visible).padStart(2, "0") + (visible === 1 ? " GAME FOUND" : " GAMES FOUND");
+      resultCount.textContent = pad2(visible) + (visible === 1 ? " GAME FOUND" : " GAMES FOUND");
       emptyState.style.display = visible ? "none" : "block";
     }
 
-    function openDetails(game) {
-      currentPatch = game;
+    function openDetails(game, pushState) {
+      currentGame = game;
       modalTitle.textContent = game.title;
-      modalMeta.textContent = game.titleId + " · AppVer " + game.appVersion + " · PS4";
-      modalOptions.replaceChildren(...game.options.map(option => {
+      modalMeta.textContent = game.titleId + " · AppVer " + game.appVersion + " · " + (game.publisher || "PS4");
+      modalCopy.dataset.id = game.titleId;
+      modalCopy.textContent = "Copy Title ID";
+      modalOptions.replaceChildren(...(game.options || []).map(option => {
         const item = document.createElement("div");
         item.className = "option";
-        item.textContent = option;
+        const name = document.createElement("div");
+        name.className = "option-name";
+        name.textContent = optionName(option);
+        item.append(name);
+        optionNotes(option).forEach(note => {
+          const paragraph = document.createElement("p");
+          paragraph.className = "option-note";
+          paragraph.textContent = note;
+          item.append(paragraph);
+        });
         return item;
       }));
+      modalFile.replaceChildren(document.createTextNode("File: "));
+      const code = document.createElement("code");
+      code.textContent = game.file;
+      modalFile.append(code, document.createTextNode(" → /data/GoldHEN/patches/xml"));
       modalDownload.dataset.file = game.file;
       modalGithub.href = githubBase + encodeURIComponent(game.file);
+      lastFocused = document.activeElement;
       dialog.showModal();
+      if (pushState) history.replaceState(null, "", "#game-" + game.titleId);
+    }
+
+    function openFromHash() {
+      const match = /^#game-(CUSA[0-9]{5})$/i.exec(location.hash);
+      if (!match) return;
+      const game = games.find(item => item.titleId.toUpperCase() === match[1].toUpperCase());
+      if (game) openDetails(game, false);
+    }
+
+    function closeDialog() {
+      dialog.close();
     }
 
     searchInput.addEventListener("input", updateLibrary);
+    sortSelect.addEventListener("change", () => {
+      activeSort = sortSelect.value;
+      writeSetting("sort", activeSort);
+      renderGames();
+    });
+    viewGridBtn.addEventListener("click", () => setView("grid"));
+    viewListBtn.addEventListener("click", () => setView("list"));
+    document.getElementById("copyPath").addEventListener("click", event => {
+      copyText(event.currentTarget, document.getElementById("patchPath").textContent, "Copied ✓");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !dialog.open) {
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      if (event.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
+        searchInput.value = "";
+        updateLibrary();
+      }
+    });
     modalDownload.addEventListener("click", () => downloadPatchFile(modalDownload.dataset.file));
-    document.getElementById("modalClose").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    document.getElementById("modalClose").addEventListener("click", closeDialog);
+    dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(); });
+    dialog.addEventListener("close", () => {
+      if (location.hash.startsWith("#game-")) history.replaceState(null, "", location.pathname + location.search);
+      if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+    });
+    modalCopy.addEventListener("click", () => copyText(modalCopy, modalCopy.dataset.id || "", "Copied ✓"));
+    modalShare.addEventListener("click", () => {
+      const link = location.origin + location.pathname + (currentGame ? "#game-" + currentGame.titleId : "");
+      copyText(modalShare, link, "Link copied ✓");
+    });
+    window.addEventListener("hashchange", openFromHash);
+
+    gameGrid.replaceChildren(...Array.from({ length: 3 }, () => {
+      const skeleton = document.createElement("div");
+      skeleton.className = "skeleton";
+      skeleton.innerHTML = '<div class="sk-poster"></div><div class="sk-line"></div><div class="sk-line short"></div>';
+      return skeleton;
+    }));
+
+    activeSort = readSetting("sort", "title");
+    sortSelect.value = activeSort;
+    setView(readSetting("view", "grid"));
+
+    function applyCatalog(data) {
+      games = Array.isArray(data.games) ? data.games : [];
+      if (data.generatedAt) {
+        const date = new Date(data.generatedAt);
+        if (!Number.isNaN(date.valueOf())) {
+          updatedAt.textContent = "Updated " + date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+      }
+      renderGames();
+    }
+
+    function loadFallback() {
+      try {
+        applyCatalog(JSON.parse(document.getElementById("fallbackCatalog").textContent));
+      } catch (error) {
+        gameGrid.replaceChildren();
+        resultCount.textContent = "CATALOG UNAVAILABLE";
+        emptyState.style.display = "block";
+        emptyState.textContent = "The patch catalog could not be loaded. Please refresh in a moment.";
+      }
+    }
 
     fetch("./catalog.json", { cache: "no-store" })
       .then(response => { if (!response.ok) throw new Error("Catalog not found"); return response.json(); })
-      .then(data => {
-        games = Array.isArray(data.games) ? data.games : [];
-        renderGames();
-      })
-      .catch(() => {
-        resultCount.textContent = "CATALOG UNAVAILABLE";
-        emptyState.style.display = "block";
-        emptyState.textContent = "The patch catalog is being generated. Please refresh in a moment.";
-      });
+      .then(applyCatalog)
+      .catch(loadFallback);
   </script>
 </body>
 </html>
