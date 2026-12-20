@@ -1,0 +1,44 @@
+name: Validate patches
+
+on:
+  pull_request:
+    paths:
+      - "CUSA*.xml"
+      - "scripts/**"
+      - "index.html"
+      - "catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install Pillow
+
+      - name: Validate patch XML files
+        run: python scripts/validate_patches.py
+
+      - name: Rebuild catalog from XML (no network)
+        env:
+          SKIP_COVER_REFRESH: "1"
+        run: python scripts/build_catalog.py
+
+      - name: Fail if catalog or README are out of date
+        run: |
+          if [[ -n "$(git status --porcelain catalog.json README.md)" ]]; then
+            echo "::error::catalog.json or README.md are out of date. Run 'SKIP_COVER_REFRESH=1 python scripts/build_catalog.py' and commit the result."
+            git --no-pager diff --stat catalog.json README.md
+            exit 1
+          fi

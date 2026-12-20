@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://matheov9.github.io/PS4-Game-Patches/sitemap.xml
