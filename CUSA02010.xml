@@ -26,16 +26,6 @@
               AppElf="eboot.bin">
         <PatchList>
             <Line Type="bytes" Address="0x00481936" Value="00050000d0020000"/>
-        </PatchList>
-    </Metadata>
-    <Metadata Title="Dying Light"
-              Name="Disable Chromatic Aberration"
-              Note="Removes the chromatic aberration (color fringing) post-processing effect.\nLeave patch disabled if the effect is desired."
-              Author="MXV9"
-              PatchVer="1.0"
-              AppVer="01.47"
-              AppElf="eboot.bin">
-        <PatchList>
             <Line Type="bytes" Address="0x00475b40" Value="ba00000000"/>
         </PatchList>
     </Metadata>
