@@ -103,7 +103,3 @@ This is an unofficial, non-commercial project and is not affiliated with or endo
 All trademarks and copyrights belong to their respective owners. Patches are provided "AS IS", without warranties, and used at your own risk.
 
 No original game files or copyrighted assets are distributed.
-
-## Website
-
-Browse and download the available patches through **[MXV9 PATCHES](https://matheov9.github.io/PS4-Game-Patches/)**.
